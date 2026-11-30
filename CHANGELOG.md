@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.3.0 — 2026-11-30
+- New template **Altitude — Medical & emergency services** (`altitude`): 24 blocks from an angelmedflight.com structure audit (navbar2, header5–6, cta2–3, feature9–10, process4, layout4–9, stats3, testimonial3, faq4, logo3, contact4–6, blog4–5, footer2). Accordion, scroll reveals, hover nudge and hover zoom verified on the Webflow runtime. Accessible tabs and callback popup scripts.
+- Image registry: four new slots (`medical-crew`, `aircraft-exterior`, `patient-care`, `city-skyline`) with generation prompts.
+- Added `vercel.json` and `VERCEL_GUIDE.md`.
+
+## v1.2.0 — 2026-11-27
+- `saas-b2b` renamed **Clearance** (slug unchanged). Added 26 blocks from a full-site audit: header3–4, process3, feature5–8, stats2, testimonial2, logo2, pricing2–5, faq1–3, contact2–3, cta1, blog2–3, signup3, table1, compare1, directory1. New **FAQ** category. Accordion, scroll-reveal and hover-zoom interactions verified on the Webflow runtime.
+- Engine: an icon span whose only text is inside its SVG now pastes as an icon embed.
+
 ## v1.1.0 — 2026-11-27
 - Added six SaaS / B2B blocks from the Small Business page: `header2`, `feature4`, `stats1`, `process2` (with scroll reveal), `layout3`, `signup2`. Added a new **Stats** category.
 - The default placeholder is now `placeholder.svg`; PNG and WebP copies are kept.

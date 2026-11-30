@@ -434,7 +434,7 @@ class Builder:
             return self.text(' ')
         if name == 'svg':
             return self.embed(self.t.svg_html(el), classes)
-        if name == 'span' and el.find('svg') and not el.get_text(strip=True):
+        if name == 'span' and el.find('svg') and not ''.join(t for t in el.find_all(string=True) if not t.find_parent('svg')).strip():
             return self.embed(self.t.svg_html(el.find('svg')), classes)
         if name == 'img':
             src = el.get('src', '')

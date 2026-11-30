@@ -1,7 +1,7 @@
 {
   "slug": "saas-b2b",
-  "name": "SaaS / B2B services",
-  "source": "Layout patterns analysed from 3rddegreescreening.com homepage and Small Business solution page (structure only; placeholder copy, library images)",
+  "name": "Clearance — SaaS / B2B services",
+  "source": "Clearance template: section patterns analysed across the full 3rddegreescreening.com site (structure only; placeholder copy and library images)",
   "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
   "font_names": "Inter (400, 500, 600, 700)",
   "blocks": [
@@ -222,6 +222,477 @@
       "name": "Signup — newsletter with image",
       "category": "Signup Form",
       "desc": "Image beside tagline, heading, body and an inline email form."
+    },
+    {
+      "key": "header3",
+      "selector": "section.section_header3",
+      "name": "Header — simple page header + inline stats",
+      "category": "Hero Header",
+      "desc": "Centered tagline, H1, intro, two buttons and three inline stats. For FAQ, testimonials, pricing and legal pages."
+    },
+    {
+      "key": "header4",
+      "selector": "section.section_header4",
+      "name": "Header — headline beside a form card",
+      "category": "Hero Header",
+      "desc": "Copy, contact chips and image on the left; lead form card on the right. Contact and location-inquiry pages."
+    },
+    {
+      "key": "process3",
+      "selector": "section.section_process3",
+      "name": "Process — detailed step instructions",
+      "category": "How It Works",
+      "desc": "Four numbered step cards, each with a description and a requirements list. Steps fade up on scroll.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_process3",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "process3_item",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "process3_item",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "process3_item",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "process3_item",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Reveal on scroll (inferred); content stays visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "feature5",
+      "selector": "section.section_feature5",
+      "name": "Feature — icon grid (6)",
+      "category": "Feature",
+      "desc": "Section header and a 3×2 grid of icon, title and description tiles."
+    },
+    {
+      "key": "feature6",
+      "selector": "section.section_feature6",
+      "name": "Feature — numbered value points (01–06)",
+      "category": "Feature",
+      "desc": "Numbered cards with anchor ids, for value grids or product pillars."
+    },
+    {
+      "key": "feature7",
+      "selector": "section.section_feature7",
+      "name": "Feature — image cards (principles / values)",
+      "category": "Feature",
+      "desc": "Centered header and six image cards; image zooms on hover.",
+      "ix": [
+        {
+          "type": "hover-zoom",
+          "trigger": "feature7_card",
+          "image": "feature7_image"
+        }
+      ]
+    },
+    {
+      "key": "feature8",
+      "selector": "section.section_feature8",
+      "name": "Feature — problem statement + checklist",
+      "category": "Feature",
+      "desc": "Problem copy on the left, five-item outcome checklist panel on the right. Industry pages."
+    },
+    {
+      "key": "stats2",
+      "selector": "section.section_stats2",
+      "name": "Stats — header + four stat cards",
+      "category": "Stats",
+      "desc": "Tagline and headline beside four bordered stat cards. Cards fade up on scroll.",
+      "ix": [
+        {
+          "type": "scroll-into-view",
+          "trigger": "section_stats2",
+          "offset": 10,
+          "initial": [
+            {
+              "type": "opacity",
+              "target": "stats2_item",
+              "value": 0
+            },
+            {
+              "type": "move",
+              "target": "stats2_item",
+              "y": 24
+            }
+          ],
+          "animate": [
+            {
+              "type": "opacity",
+              "target": "stats2_item",
+              "value": 1,
+              "duration": 700,
+              "easing": "outQuart"
+            },
+            {
+              "type": "move",
+              "target": "stats2_item",
+              "y": 0,
+              "duration": 700,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Reveal on scroll (inferred); content stays visible if the interaction is missing."
+        }
+      ]
+    },
+    {
+      "key": "testimonial2",
+      "selector": "section.section_testimonial2",
+      "name": "Testimonial — grid + load more",
+      "category": "Testimonial",
+      "desc": "Six quote cards in a grid with a load-more button (bind to a paginated CMS list in Webflow)."
+    },
+    {
+      "key": "logo2",
+      "selector": "section.section_logo2",
+      "name": "Logo List — logo wall + partner categories",
+      "category": "Logo List",
+      "desc": "Twelve-logo wall plus three category cards with partner-name chips."
+    },
+    {
+      "key": "pricing2",
+      "selector": "section.section_pricing2",
+      "name": "Pricing — role packages without prices",
+      "category": "Pricing",
+      "desc": "Four package cards with checklists and a request button, plus a specialist link."
+    },
+    {
+      "key": "pricing3",
+      "selector": "section.section_pricing3",
+      "name": "Pricing — self-serve purchase cards + QR",
+      "category": "Pricing",
+      "desc": "Two purchase cards with a starting-from price, buy button and pay-by-phone QR area."
+    },
+    {
+      "key": "pricing4",
+      "selector": "section.section_pricing4",
+      "name": "Pricing — numbered price list",
+      "category": "Pricing",
+      "desc": "Category label and numbered rows: name, description and unit price."
+    },
+    {
+      "key": "pricing5",
+      "selector": "section.section_pricing5",
+      "name": "Pricing — feature comparison matrix",
+      "category": "Pricing",
+      "desc": "Accessible table comparing four packages with check / dash / text cells and a featured column."
+    },
+    {
+      "key": "faq1",
+      "selector": "section.section_faq1",
+      "name": "FAQ — accordion",
+      "category": "FAQ",
+      "desc": "Centered header, five-question accordion and a see-all link.",
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "faq1_item",
+          "initial": [
+            {
+              "type": "size",
+              "target": "faq1_answer",
+              "value": 0
+            },
+            {
+              "type": "opacity",
+              "target": "faq1_answer",
+              "value": 0
+            },
+            {
+              "type": "rotate",
+              "target": "faq1_icon",
+              "value": 0
+            }
+          ],
+          "first": [
+            {
+              "type": "size",
+              "target": "faq1_answer",
+              "value": "auto",
+              "duration": 300,
+              "easing": "outQuart"
+            },
+            {
+              "type": "opacity",
+              "target": "faq1_answer",
+              "value": 1,
+              "duration": 250,
+              "easing": "ease"
+            },
+            {
+              "type": "rotate",
+              "target": "faq1_icon",
+              "value": 45,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "second": [
+            {
+              "type": "opacity",
+              "target": "faq1_answer",
+              "value": 0,
+              "duration": 150,
+              "easing": "ease"
+            },
+            {
+              "type": "size",
+              "target": "faq1_answer",
+              "value": 0,
+              "duration": 300,
+              "easing": "outQuart"
+            },
+            {
+              "type": "rotate",
+              "target": "faq1_icon",
+              "value": 0,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Accordion: the interaction collapses answers on load; if it is missing, every answer stays visible."
+        }
+      ]
+    },
+    {
+      "key": "faq2",
+      "selector": "section.section_faq2",
+      "name": "FAQ — side CTA + accordion",
+      "category": "FAQ",
+      "desc": "'Still have questions' panel beside a five-question accordion.",
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "faq2_item",
+          "initial": [
+            {
+              "type": "size",
+              "target": "faq2_answer",
+              "value": 0
+            },
+            {
+              "type": "opacity",
+              "target": "faq2_answer",
+              "value": 0
+            },
+            {
+              "type": "rotate",
+              "target": "faq2_icon",
+              "value": 0
+            }
+          ],
+          "first": [
+            {
+              "type": "size",
+              "target": "faq2_answer",
+              "value": "auto",
+              "duration": 300,
+              "easing": "outQuart"
+            },
+            {
+              "type": "opacity",
+              "target": "faq2_answer",
+              "value": 1,
+              "duration": 250,
+              "easing": "ease"
+            },
+            {
+              "type": "rotate",
+              "target": "faq2_icon",
+              "value": 45,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "second": [
+            {
+              "type": "opacity",
+              "target": "faq2_answer",
+              "value": 0,
+              "duration": 150,
+              "easing": "ease"
+            },
+            {
+              "type": "size",
+              "target": "faq2_answer",
+              "value": 0,
+              "duration": 300,
+              "easing": "outQuart"
+            },
+            {
+              "type": "rotate",
+              "target": "faq2_icon",
+              "value": 0,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Accordion: the interaction collapses answers on load; if it is missing, every answer stays visible."
+        }
+      ]
+    },
+    {
+      "key": "faq3",
+      "selector": "section.section_faq3",
+      "name": "FAQ — category hub",
+      "category": "FAQ",
+      "desc": "Category chips (anchor links), result count and grouped accordions.",
+      "ix": [
+        {
+          "type": "click",
+          "trigger": "faq1_item",
+          "initial": [
+            {
+              "type": "size",
+              "target": "faq1_answer",
+              "value": 0
+            },
+            {
+              "type": "opacity",
+              "target": "faq1_answer",
+              "value": 0
+            },
+            {
+              "type": "rotate",
+              "target": "faq1_icon",
+              "value": 0
+            }
+          ],
+          "first": [
+            {
+              "type": "size",
+              "target": "faq1_answer",
+              "value": "auto",
+              "duration": 300,
+              "easing": "outQuart"
+            },
+            {
+              "type": "opacity",
+              "target": "faq1_answer",
+              "value": 1,
+              "duration": 250,
+              "easing": "ease"
+            },
+            {
+              "type": "rotate",
+              "target": "faq1_icon",
+              "value": 45,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "second": [
+            {
+              "type": "opacity",
+              "target": "faq1_answer",
+              "value": 0,
+              "duration": 150,
+              "easing": "ease"
+            },
+            {
+              "type": "size",
+              "target": "faq1_answer",
+              "value": 0,
+              "duration": 300,
+              "easing": "outQuart"
+            },
+            {
+              "type": "rotate",
+              "target": "faq1_icon",
+              "value": 0,
+              "duration": 250,
+              "easing": "outQuart"
+            }
+          ],
+          "note": "Accordion: the interaction collapses answers on load; if it is missing, every answer stays visible."
+        }
+      ]
+    },
+    {
+      "key": "contact2",
+      "selector": "section.section_contact2",
+      "name": "Contact — demo request form",
+      "category": "Contact",
+      "desc": "Benefits list beside a demo form card with required fields and a volume select."
+    },
+    {
+      "key": "contact3",
+      "selector": "section.section_contact3",
+      "name": "Contact — details grid + next-step links",
+      "category": "Contact",
+      "desc": "Phone, email, location and hours cards, then three next-step link cards."
+    },
+    {
+      "key": "cta1",
+      "selector": "section.section_cta1",
+      "name": "CTA — image + two buttons",
+      "category": "CTA",
+      "desc": "Contained panel with image, tagline, headline and two buttons."
+    },
+    {
+      "key": "blog2",
+      "selector": "section.section_blog2",
+      "name": "Blog — external evidence cards",
+      "category": "Blog",
+      "desc": "Three linked cards with source · date eyebrow, headline, summary and external-link label."
+    },
+    {
+      "key": "blog3",
+      "selector": "section.section_blog3",
+      "name": "Blog — article header + body",
+      "category": "Blog",
+      "desc": "Back link, tags, H1, subtitle, byline, featured image and styled rich-text body."
+    },
+    {
+      "key": "signup3",
+      "selector": "section.section_signup3",
+      "name": "Signup Form — gated download",
+      "category": "Signup Form",
+      "desc": "Resource image and takeaways beside a three-field download form."
+    },
+    {
+      "key": "table1",
+      "selector": "section.section_table1",
+      "name": "Layout — filterable, sortable data table",
+      "category": "Layout",
+      "desc": "Filter and sort selects, live result count, table that stacks into cards on mobile (script included)."
+    },
+    {
+      "key": "compare1",
+      "selector": "section.section_compare1",
+      "name": "Layout — two-column comparison",
+      "category": "Layout",
+      "desc": "'Typical alternative vs our offer' rows; pairs stack on mobile."
+    },
+    {
+      "key": "directory1",
+      "selector": "section.section_directory1",
+      "name": "Layout — location map + searchable directory",
+      "category": "Layout",
+      "desc": "Tile map of locations, live search with count, and A–Z grouped link lists (script included)."
     },
     {
       "key": "footer1",

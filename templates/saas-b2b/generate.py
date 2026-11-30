@@ -653,7 +653,8 @@ def signup2():
 FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap'
 
 def build():
-    body = '\n'.join([navbar(), '<main class="main-wrapper">', header1(), process1(), feature1(), signup1(), layout1(), feature2(), layout2(), testimonial1(), pricing1(), logo1(), feature3(), blog1(), contact1(), header2(), feature4(), stats1(), process2(), layout3(), signup2(), '</main>', footer1()])
+    import blocks_v2
+    body = '\n'.join([navbar(), '<main class="main-wrapper">', header1(), process1(), feature1(), signup1(), layout1(), feature2(), layout2(), testimonial1(), pricing1(), logo1(), feature3(), blog1(), contact1(), header2(), feature4(), stats1(), process2(), layout3(), signup2(), *[b() for b in blocks_v2.BLOCKS], '</main>', footer1()])
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>

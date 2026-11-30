@@ -46,3 +46,55 @@ Read on 27 Nov 2026. Sections already covered by existing blocks were not duplic
 | Newsletter: image, heading, email signup | Newsletter with image | `signup2` | `landscape-dusk` |
 
 All copy is placeholder text. The source's accreditation logos and the US flag are replaced with neutral icons.
+
+## Clearance expansion — full-site audit (27 Nov 2026)
+
+The template is renamed **Clearance — SaaS / B2B services** (slug unchanged: `saas-b2b`, so existing block ids and copied JSON keep working). 26 blocks were added from a full-site audit (32 pages fetched; families sampled: services 2/21, industries 2/21, state guides 1/51, articles 1/71+, case studies 1/4). The full section catalog, page assembly map and build spec are in the "3rd Degree Screening — Webflow template audit & build spec" doc.
+
+### Page → block map (new blocks)
+| Source page(s) | Blocks |
+|---|---|
+| FAQ, testimonials, partner pricing, legal, locations | header3 |
+| Contact, state guides | header4, contact3 |
+| Victims of human trafficking | process3, contact3 |
+| Industries, integrations, partners, careers | feature5, feature8, pricing2, faq2 |
+| Consumer report, platform | feature6, stats2, blog2, compare1 |
+| About, careers | feature7 |
+| Testimonials | testimonial2 |
+| Integrations | logo2 |
+| Check yourself | pricing3, faq1 |
+| Pricing | pricing4 |
+| Partner pricing | pricing5 |
+| FAQ hub | faq3 |
+| Enterprise, consumer report | contact2 |
+| Platform, blog, case studies, legal | cta1 |
+| Blog articles | blog3 |
+| Case study detail | signup3 |
+| Pass-through fees | table1 |
+| Locations, HTML sitemap, home map | directory1 |
+
+### Interaction report
+**Native Classic interactions (verified on Webflow's IX2 runtime, 12/12 checks):**
+- **Accordions** on faq1, faq2 and faq3: answers collapse on load; first click opens the answer and rotates the icon 45°; second click closes it.
+- **Scroll reveals** on stats2 and process3: 24px fade-up over 700ms.
+- **Hover zoom** on feature7 image cards: scale 1.04.
+
+**CSS / script fallback:**
+- Button, link, chip and tile hovers (CSS).
+- table1 filter, sort and live count (embedded script, ARIA live region; cards on mobile).
+- directory1 live search and count (embedded script).
+- faq3 category chips as anchor links.
+
+**Manual in Webflow:**
+- Hero background video (Background Video element).
+- Testimonial load-more (CMS pagination).
+- Category filtering on the FAQ hub, and the full 962-row fee table (Finsweet List Filter/Sort with a CMS collection).
+- Form spam protection (project settings).
+- Map state hover on a real SVG map.
+- Page-load entrance animations (CSS keyframes in the global embed if wanted).
+
+### Unverified
+- **Interactions on the live site.** The browser permission prompt timed out twice, so they could not be observed. Card hovers, scroll reveals and the hero/status-card entrance animations are **inferred**; accordions, marquee, load more, filters, search and the bot-check gate are observed in the markup.
+- **Unfetched pages:** Videos, Sign up, Paylocity, Minnesota cannabis proposal, Privacy, Cookie, New-client terms.
+- **Blog post list:** loaded by JavaScript; its layout is not observed.
+- **Accordion accessibility:** the accordions use Classic interactions, which can't set `aria-expanded`. For strict accessibility, swap in a Finsweet accordion or a small script.

@@ -8,8 +8,8 @@ ROOT = Path(__file__).parent
 DIST = ROOT / 'dist'
 (DIST / 'json').mkdir(parents=True, exist_ok=True)
 
-TEMPLATE_ORDER = ['saas-b2b', 'csw-redesign', 'csw-client-first']
-CATEGORY_ORDER = ['Navbar', 'Hero Header', 'How It Works', 'Feature', 'Stats', 'Layout', 'Signup Form', 'Logo List', 'Testimonial', 'Pricing', 'Blog', 'Contact', 'CTA', 'Footer']
+TEMPLATE_ORDER = ['saas-b2b', 'altitude', 'csw-redesign', 'csw-client-first']
+CATEGORY_ORDER = ['Navbar', 'Hero Header', 'How It Works', 'Feature', 'Stats', 'Layout', 'Signup Form', 'Logo List', 'Testimonial', 'Pricing', 'FAQ', 'Blog', 'Contact', 'CTA', 'Footer']
 
 import shutil, re as _re
 REGISTRY = json.loads((ROOT / 'images.json').read_text())

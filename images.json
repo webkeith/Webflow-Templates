@@ -85,5 +85,45 @@
     "figma": "https://www.figma.com/design/pwSvLlltqsaba96s3F3T8v/Block-library-images?node-id=1-9",
     "size": "1536×1024",
     "status": "generated"
+  },
+  "medical-crew": {
+    "file": "medical-crew.jpg",
+    "ratio": "4:3",
+    "size": "1536×1152",
+    "use": "Clinical team, transfers, CTA photos",
+    "alt": "Clinical flight team transferring a patient on a stretcher",
+    "prompt": "Two flight nurses in navy uniforms guiding a patient on a stretcher from a ground ambulance toward a small medical jet on a quiet tarmac at golden hour. Shot as a documentary photograph, natural light, calm and dignified mood, muted teal and warm neutral palette, 35mm lens, shallow depth of field. No text, no logos, no aircraft registration numbers, no identifiable faces in distress, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "aircraft-exterior": {
+    "file": "aircraft-exterior.jpg",
+    "ratio": "16:10",
+    "size": "1536×960",
+    "use": "Hero collage main image, wide media",
+    "alt": "Small medical jet parked on the tarmac at dusk",
+    "prompt": "A white mid-size business jet configured as an air ambulance parked on an empty tarmac at dusk, airport lights softly glowing, wide composition with sky negative space. Shot as a documentary photograph, natural light, calm and dignified mood, muted teal and warm neutral palette, 35mm lens, shallow depth of field. No text, no logos, no aircraft registration numbers, no identifiable faces in distress, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "patient-care": {
+    "file": "patient-care.jpg",
+    "ratio": "4:5",
+    "size": "1024×1280",
+    "use": "Tabs panes, overlapping hero image, portrait slots",
+    "alt": "Nurse checking on a patient inside a medical aircraft",
+    "prompt": "Inside a medical jet cabin, a flight nurse gently adjusts a monitor beside a resting patient on a stretcher, warm cabin light, reassuring atmosphere, portrait orientation. Shot as a documentary photograph, natural light, calm and dignified mood, muted teal and warm neutral palette, 35mm lens, shallow depth of field. No text, no logos, no aircraft registration numbers, no identifiable faces in distress, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "city-skyline": {
+    "file": "city-skyline.jpg",
+    "ratio": "16:9",
+    "size": "1536×864",
+    "use": "State/location heroes, faint CTA backgrounds",
+    "alt": "City skyline at dusk",
+    "prompt": "Generic modern city skyline at blue hour seen from a distance, soft haze, no recognisable landmarks, wide composition. Shot as a documentary photograph, natural light, calm and dignified mood, muted teal and warm neutral palette, 35mm lens, shallow depth of field. No text, no logos, no aircraft registration numbers, no identifiable faces in distress, no watermark.",
+    "figma": "",
+    "status": "pending"
   }
 }
