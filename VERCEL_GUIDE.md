@@ -13,7 +13,7 @@ The library is a static site: `python build.py` writes everything to `dist/`. Ve
 2. **Framework preset:** "Other". Leave the root directory as `./`.
 3. Build settings come from `vercel.json` in the repo, so leave the overrides off:
    - Install: `python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt`
-   - Build: `.venv/bin/python templates/saas-b2b/generate.py && .venv/bin/python templates/altitude/generate.py && .venv/bin/python build.py`
+   - Build: `.venv/bin/python templates/clearance/generate.py && .venv/bin/python templates/altitude/generate.py && .venv/bin/python build.py`
 
    Vercel's Python is managed by `uv`, so pip may not install into it (PEP 668 "externally-managed-environment"). The build therefore uses its own virtual environment in `.venv/`, which is git-ignored.
    - Output directory: `dist`

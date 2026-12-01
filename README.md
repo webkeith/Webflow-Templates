@@ -6,9 +6,10 @@ A Relume-style library: browse blocks by category or template, preview them at d
 
 | Template | Blocks | Source |
 |---|---|---|
-| Clearance — SaaS / B2B services (`saas-b2b`) | Global + 47 | Section patterns from 3rddegreescreening.com (homepage and Small Business page), rebuilt as a neutral wireframe with placeholder copy and library images. See `templates/saas-b2b/ANALYSIS.md`. |
-| Altitude — Medical & emergency services (`altitude`) | Global + 24 | Section patterns from angelmedflight.com, rebuilt with original colours, placeholder copy and library images. See `templates/altitude/ANALYSIS.md`. |
-| Linehaul — Logistics & freight (`linehaul`) | Global + 11 | Section patterns from three chartertransport.com pages (home, coast-to-coast, service areas), rebuilt with original colours and placeholder copy. See `templates/linehaul/ANALYSIS.md`. |
+| Clearance (`clearance`) — SaaS / B2B services | Global + 47 | Section patterns from 3rddegreescreening.com (homepage and Small Business page), rebuilt as a neutral wireframe with placeholder copy and library images. See `templates/clearance/ANALYSIS.md`. |
+| Altitude (`altitude`) — medical & emergency services | Global + 24 | Section patterns from angelmedflight.com, rebuilt with original colours, placeholder copy and library images. See `templates/altitude/ANALYSIS.md`. |
+| Linehaul (`linehaul`) — logistics & freight | Global + 11 | Section patterns from three chartertransport.com pages (home, coast-to-coast, service areas), rebuilt with original colours and placeholder copy. See `templates/linehaul/ANALYSIS.md`. |
+| Keystone (`keystone`) — mortgage & lending | Global + 12 | Section patterns from two ascendlending.net pages (home, loan-officer directory), rebuilt with original colours and placeholder copy. Uses Linehaul's consent1. See `templates/keystone/ANALYSIS.md`. |
 | Come See Why — Light at dusk (`csw-redesign`) | Global + 11 | The csw-redesign homepage, with its live copy preserved. |
 | Come See Why — Client-First refactor (`csw-client-first`) | Global + 11 | The current homepage layout restructured to Client-First. |
 
@@ -32,7 +33,7 @@ Open http://localhost:3000 in **Chrome or Edge**, or double-click `dist/index.ht
 The library has one shared image system, `images.json` plus the `images/` folder:
 
 - **`placeholder`** is a neutral image (PNG, WebP and SVG) that works at any aspect ratio. Every image slot falls back to it.
-- **Eight photo slots:** `hero-team`, `feature-laptop`, `meeting-conversation`, `portrait-support`, `mobile-hand`, `landscape-dusk`, `architecture`, `workspace-flatlay`. Each has an intended use, an aspect ratio, alt text and a photorealistic generation prompt. The saas-b2b blocks already point at these keys: the header uses `hero-team`, blog cards use `workspace-flatlay` / `architecture` / `landscape-dusk`, and so on. Until a photo exists, its slot shows the placeholder.
+- **Eight photo slots:** `hero-team`, `feature-laptop`, `meeting-conversation`, `portrait-support`, `mobile-hand`, `landscape-dusk`, `architecture`, `workspace-flatlay`. Each has an intended use, an aspect ratio, alt text and a photorealistic generation prompt. The clearance blocks already point at these keys: the header uses `hero-team`, blog cards use `workspace-flatlay` / `architecture` / `landscape-dusk`, and so on. Until a photo exists, its slot shows the placeholder.
 
 **The eight photos are generated** in the Figma file [Block library images](https://www.figma.com/design/pwSvLlltqsaba96s3F3T8v/Block-library-images). Each frame is named after its slot and already has a JPG export setting.
 
@@ -51,7 +52,7 @@ The two csw templates use their existing Webflow CDN images and aren't affected.
 
 ## Pasting
 
-1. **Add the fonts.** In Site Settings → Fonts, add the template's fonts: Inter for saas-b2b; Manrope for altitude; Archivo for linehaul; Fraunces and Work Sans for csw-redesign.
+1. **Add the fonts.** In Site Settings → Fonts, add the template's fonts: Inter for clearance; Manrope for altitude; Archivo for linehaul; Plus Jakarta Sans for keystone; Fraunces and Work Sans for csw-redesign.
 2. **Paste Global styles first.** Select Body and paste the template's **Global styles** block, once per project.
 3. **Paste the navbar.** Select `global-styles`, then paste.
 4. **Paste sections.** Select `main-wrapper` and paste the first section, then select each section and paste the next one after it.
@@ -68,8 +69,8 @@ The earlier csw blocks didn't paste for you, and I haven't seen the result of th
 
 - **One Client-First system per template.** Utility classes (`button`, `heading-style-h2`, `padding-section-large` …) differ between templates. Don't mix two templates in one Webflow project: whichever pastes first owns the shared class names, and Webflow may create `button 2` copies. The next step toward a full Relume-style library is one shared core with per-project themes (see "Roadmap").
 - **Numbered component names** (`header1_`, `pricing1_`, …) keep blocks independent, so a future `pricing2` won't collide with `pricing1`.
-- **Images in saas-b2b** are real Image elements bound to the shared registry, so you can swap the file in Webflow and keep the component class. For a Background Video in `header1`, replace `header1_background-media` and keep the overlay.
-- **Forms in saas-b2b** (`signup1`, `contact1`) are HTML embeds, which preview and publish exactly as designed but don't send submissions to Webflow. To capture submissions, add a native Form Block, give its elements the same classes (`form_input`, `form_label`, `form_field-grid`, `form_button`), and delete the embed. The form styles live in the global embed, so they keep working on native form elements.
+- **Images in clearance** are real Image elements bound to the shared registry, so you can swap the file in Webflow and keep the component class. For a Background Video in `header1`, replace `header1_background-media` and keep the overlay.
+- **Forms in clearance** (`signup1`, `contact1`) are HTML embeds, which preview and publish exactly as designed but don't send submissions to Webflow. To capture submissions, add a native Form Block, give its elements the same classes (`form_input`, `form_label`, `form_field-grid`, `form_button`), and delete the embed. The form styles live in the global embed, so they keep working on native form elements.
 - **Navbars** use Div/Link blocks plus a small script embed for the dropdowns (keyboard, `aria-expanded`, Escape). It runs in preview and on the published site, not on the Designer canvas.
 - **Classic interactions** follow the structure Webflow publishes (ids `e-N`/`a-N`, full class chains in targets, every trigger and target inside the copied block). See "Interactions" below.
 - **Logo marquee** (`logo1`) is pure CSS in the global embed. It pauses on hover and stops under reduced motion.

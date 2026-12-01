@@ -47,7 +47,7 @@ git push -u origin main
 
 ```bash
 git pull                                   # get the latest first
-python templates/saas-b2b/generate.py      # only if you edited the SaaS generator
+python templates/clearance/generate.py      # only if you edited the SaaS generator
 python build.py                            # rebuild dist/ and check it
 git status                                 # see what changed
 git add -A
@@ -126,7 +126,7 @@ Avoid `git push --force` on `main`.
 | Path | Commit? | Notes |
 |---|---|---|
 | `engine/`, `build.py`, `ui/` | Yes | The converter and dashboard |
-| `templates/*/` | Yes | `index.html`, `style.css`, `meta.json`, `nav.js`; for saas-b2b also `generate.py` |
+| `templates/*/` | Yes | `index.html`, `style.css`, `meta.json`, `nav.js`; for clearance also `generate.py` |
 | `images/`, `images.json` | Yes | Placeholder and library photos |
 | `requirements.txt` | Yes | `pip install -r requirements.txt` |
 | `.github/workflows/pages.yml` | Yes | Optional hosting |

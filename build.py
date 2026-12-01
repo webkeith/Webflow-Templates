@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent
 DIST = ROOT / 'dist'
 (DIST / 'json').mkdir(parents=True, exist_ok=True)
 
-TEMPLATE_ORDER = ['saas-b2b', 'altitude', 'linehaul', 'csw-redesign', 'csw-client-first']
+TEMPLATE_ORDER = ['clearance', 'altitude', 'linehaul', 'keystone', 'csw-redesign', 'csw-client-first']
 CATEGORY_ORDER = ['Navbar', 'Hero Header', 'How It Works', 'Feature', 'Stats', 'Layout', 'Signup Form', 'Logo List', 'Testimonial', 'Pricing', 'FAQ', 'Blog', 'Contact', 'CTA', 'Utility', 'Footer']
 
 import shutil, re as _re

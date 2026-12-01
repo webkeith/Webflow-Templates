@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.0 — 2026-11-30
+- New template **Keystone** (`keystone`): 12 blocks from ascendlending.net home and loan-officer directory (navbar4, header9–10, layout14–15, feature12–13, testimonial4, cta4, blog6, team1, footer4). Hover zoom, scroll reveal, arrow nudge and text-roll button verified on the Webflow runtime; directory filter and carousel scripts.
+- Image registry: `home-exterior`, `family-home` slots with prompts.
+- `vercel.json` and the Pages workflow build the Keystone generator.
+- Template names shortened to one word: Clearance, Altitude, Linehaul. Slug `saas-b2b` renamed to `clearance`, so copied JSON files are now `clearance-*.json`.
+
 ## v1.4.0 — 2026-11-30
 - New template **Linehaul — Logistics & freight** (`linehaul`): 11 blocks from three chartertransport.com pages (navbar3, header7–8, feature11, layout10–13, faq5, consent1, footer3). +/− expand interactions, hover zoom and scroll reveal verified on the Webflow runtime. Accessible pager script and cookie-consent UI. New **Utility** category.
 - Image registry: `truck-highway`, `warehouse-dock`, `freight-loading` slots with prompts.
