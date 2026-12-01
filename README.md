@@ -10,8 +10,8 @@ A Relume-style library: browse blocks by category or template, preview them at d
 | Altitude (`altitude`) — medical & emergency services | Global + 24 | Section patterns from angelmedflight.com, rebuilt with original colours, placeholder copy and library images. See `templates/altitude/ANALYSIS.md`. |
 | Linehaul (`linehaul`) — logistics & freight | Global + 11 | Section patterns from three chartertransport.com pages (home, coast-to-coast, service areas), rebuilt with original colours and placeholder copy. See `templates/linehaul/ANALYSIS.md`. |
 | Keystone (`keystone`) — mortgage & lending | Global + 12 | Section patterns from two ascendlending.net pages (home, loan-officer directory), rebuilt with original colours and placeholder copy. Uses Linehaul's consent1. See `templates/keystone/ANALYSIS.md`. |
-| Come See Why — Light at dusk (`csw-redesign`) | Global + 11 | The csw-redesign homepage, with its live copy preserved. |
-| Come See Why — Client-First refactor (`csw-client-first`) | Global + 11 | The current homepage layout restructured to Client-First. |
+| Dusk (`dusk`) — editorial nonprofit / community | Global + 11 | Cinematic hero, sticky-header path list, link pills, topic cards, statement, spotlight, interlude, blog and CTA. Placeholder copy and library images. |
+| Lantern (`lantern`) — warm community homepage | Global + 11 | Split hero, photo path cards, link pills, spotlight, square topic cards, interlude, statement, blog and CTA. Placeholder copy and library images. |
 
 Categories: Navbar, Hero Header, How It Works, Feature, Stats, Layout, Signup Form, Logo List, Testimonial, Pricing, FAQ, Blog, Contact, CTA, Utility, Footer.
 
@@ -48,7 +48,7 @@ The library has one shared image system, `images.json` plus the `images/` folder
 2. Open **Images** in the library sidebar and paste each asset's URL into its slot. The URLs are saved in your browser.
 3. Every block you copy afterwards uses your hosted images. If a slot has no URL, it uses the placeholder's URL. If that's empty too, the block points at the local file, and the library warns you when you copy it.
 
-The two csw templates use their existing Webflow CDN images and aren't affected.
+Dusk and Lantern use library images too, plus the `logo-dark` / `logo-light` placeholder wordmarks.
 
 ## Pasting
 
@@ -60,7 +60,7 @@ The two csw templates use their existing Webflow CDN images and aren't affected.
 
 ## The paste format is still unverified
 
-The earlier csw blocks didn't paste for you, and I haven't seen the result of the Paste checks yet. These blocks use the same format, with the fixes from last round. Before using the library for real work:
+The earliest blocks didn't paste for you, and I haven't seen the result of the Paste checks yet. These blocks use the same format, with the fixes from last round. Before using the library for real work:
 
 1. Click **Copy to Webflow** on any block, then paste into the **Paste checks** box (in the sidebar under Help). It should report "OK — Webflow data found".
 2. If it does, paste T1–T9 into an empty Webflow page and tell me which ones appear. Each test isolates one element type. The answer tells me exactly which part of the format to fix, and the fix lands in `engine/webflow.py` for every block at once.

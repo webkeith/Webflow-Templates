@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent
 DIST = ROOT / 'dist'
 (DIST / 'json').mkdir(parents=True, exist_ok=True)
 
-TEMPLATE_ORDER = ['clearance', 'altitude', 'linehaul', 'keystone', 'csw-redesign', 'csw-client-first']
+TEMPLATE_ORDER = ['clearance', 'altitude', 'linehaul', 'keystone', 'dusk', 'lantern']
 CATEGORY_ORDER = ['Navbar', 'Hero Header', 'How It Works', 'Feature', 'Stats', 'Layout', 'Signup Form', 'Logo List', 'Testimonial', 'Pricing', 'FAQ', 'Blog', 'Contact', 'CTA', 'Utility', 'Footer']
 
 import shutil, re as _re
@@ -75,7 +75,7 @@ TEST_CSS = """
 .t-icon { display: flex; width: 2rem; height: 2rem; }
 @media screen and (max-width: 767px) { .t-box { background-color: #edf0ea; } }
 """
-TEST_IMG = 'https://cdn.prod.website-files.com/699d0d5e19379cf37d6d6f80/6a85ba5e7c26a3b73f0ccc2d_hero-bg.png'
+TEST_IMG = '__LIBIMG:placeholder__'
 TEST_HTML = '<svg><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 18l6-6M13 6l6 6"/></symbol></svg>'
 test_tpl = Template(css=TEST_CSS, html=TEST_HTML + '<div class="t-box is-dark"></div><a class="t-button is-dark is-large"></a>')
 

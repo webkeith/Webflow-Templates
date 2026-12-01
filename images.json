@@ -175,5 +175,25 @@
     "prompt": "Young family of three carrying cardboard moving boxes up the steps of a new home, candid and joyful, faces partly turned away, front door open. Warm natural light, soft and optimistic mood, muted evergreen and terracotta accents, 35mm lens, shallow depth of field. No text, no house numbers, no logos, no estate-agent signs, no watermark.",
     "figma": "",
     "status": "pending"
+  },
+  "logo-dark": {
+    "file": "logo-dark.svg",
+    "ratio": "4:1",
+    "size": "256×64",
+    "use": "Placeholder wordmark (dark) for navbars and footers",
+    "alt": "Logo",
+    "prompt": "Replace with your own SVG logo.",
+    "figma": "",
+    "status": "ready"
+  },
+  "logo-light": {
+    "file": "logo-light.svg",
+    "ratio": "4:1",
+    "size": "256×64",
+    "use": "Placeholder wordmark (white) for navbars and footers",
+    "alt": "Logo",
+    "prompt": "Replace with your own SVG logo.",
+    "figma": "",
+    "status": "ready"
   }
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.6.0 — 2026-11-30
+- The two client templates are now generic: `csw-redesign` → **Dusk** (`dusk`), `csw-client-first` → **Lantern** (`lantern`). All copy replaced with placeholders, all client images replaced with library images, client links pointed to `#`, and topic-specific classes and keys renamed (hope → topics, truth → cards, jesus → statement, lumen → spotlight, testimonies → interlude).
+- Image registry: `logo-dark` and `logo-light` placeholder wordmarks (SVG, ready).
+
 ## v1.5.0 — 2026-11-30
 - New template **Keystone** (`keystone`): 12 blocks from ascendlending.net home and loan-officer directory (navbar4, header9–10, layout14–15, feature12–13, testimonial4, cta4, blog6, team1, footer4). Hover zoom, scroll reveal, arrow nudge and text-roll button verified on the Webflow runtime; directory filter and carousel scripts.
 - Image registry: `home-exterior`, `family-home` slots with prompts.
