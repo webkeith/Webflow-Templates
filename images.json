@@ -125,5 +125,35 @@
     "prompt": "Generic modern city skyline at blue hour seen from a distance, soft haze, no recognisable landmarks, wide composition. Shot as a documentary photograph, natural light, calm and dignified mood, muted teal and warm neutral palette, 35mm lens, shallow depth of field. No text, no logos, no aircraft registration numbers, no identifiable faces in distress, no watermark.",
     "figma": "",
     "status": "pending"
+  },
+  "truck-highway": {
+    "file": "truck-highway.jpg",
+    "ratio": "16:9",
+    "size": "1536×864",
+    "use": "Full-bleed hero backgrounds, slider images",
+    "alt": "Semi-truck driving on an open highway at dusk",
+    "prompt": "Unbranded white semi-truck with a plain trailer driving on an empty interstate highway through open plains at dusk, motion blur on the road, wide composition with sky on the right two thirds. Documentary photograph, overcast natural light, muted steel-blue and warm amber palette, 35mm lens, shallow depth of field. No text, no logos, no company names on trucks or trailers, no licence plates, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "warehouse-dock": {
+    "file": "warehouse-dock.jpg",
+    "ratio": "16:10",
+    "size": "1536×960",
+    "use": "Intro images, cross-docking and warehouse sections",
+    "alt": "Warehouse loading dock with trailers backed in",
+    "prompt": "Row of plain unbranded trailers backed into a clean distribution-centre loading dock, dock doors open, soft daylight, symmetrical composition. Documentary photograph, overcast natural light, muted steel-blue and warm amber palette, 35mm lens, shallow depth of field. No text, no logos, no company names on trucks or trailers, no licence plates, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "freight-loading": {
+    "file": "freight-loading.jpg",
+    "ratio": "4:5",
+    "size": "1024×1280",
+    "use": "Service splits, card images",
+    "alt": "Worker loading pallets into a trailer with a forklift",
+    "prompt": "Warehouse worker in a high-visibility vest driving a forklift that loads shrink-wrapped pallets into the back of a trailer, portrait orientation, face turned away. Documentary photograph, overcast natural light, muted steel-blue and warm amber palette, 35mm lens, shallow depth of field. No text, no logos, no company names on trucks or trailers, no licence plates, no watermark.",
+    "figma": "",
+    "status": "pending"
   }
 }

@@ -12,8 +12,10 @@ The library is a static site: `python build.py` writes everything to `dist/`. Ve
 1. In Vercel: **Add New… → Project → Import** your `block-library` repository.
 2. **Framework preset:** "Other". Leave the root directory as `./`.
 3. Build settings come from `vercel.json` in the repo, so leave the overrides off:
-   - Install: `python3 -m pip install -r requirements.txt`
-   - Build: `python3 templates/saas-b2b/generate.py && python3 templates/altitude/generate.py && python3 build.py`
+   - Install: `python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt`
+   - Build: `.venv/bin/python templates/saas-b2b/generate.py && .venv/bin/python templates/altitude/generate.py && .venv/bin/python build.py`
+
+   Vercel's Python is managed by `uv`, so pip may not install into it (PEP 668 "externally-managed-environment"). The build therefore uses its own virtual environment in `.venv/`, which is git-ignored.
    - Output directory: `dist`
 4. Click **Deploy**. You get a `*.vercel.app` URL in about a minute.
 5. From now on:
@@ -22,7 +24,10 @@ The library is a static site: `python build.py` writes everything to `dist/`. Ve
 
 When you add a template with its own `generate.py`, add it to `buildCommand` in `vercel.json`. Templates whose `index.html` is hand-written need nothing.
 
-**If the build fails on the install step** (for example "pip: not found"), check the build log first. Vercel's build image changes over time and I couldn't test it from here. Use Option B meanwhile, or change `installCommand` to `pip3 install -r requirements.txt`.
+**If the install step fails**, check the build log first:
+- **`externally-managed-environment`:** your `vercel.json` predates the virtual-environment setup above. Use the install and build commands from step 3.
+- **`No module named venv`:** set the install command to `uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt` (`uv` ships in the build image).
+- **Anything else:** deploy with Option B meanwhile.
 
 ## Option B — Deploy a locally built folder (CLI)
 
@@ -68,4 +73,5 @@ git add -A && git commit -m "…" && git push # Option A deploys automatically
 | 404 on the root URL | Output directory must be `dist` (set in `vercel.json`). |
 | Old version still showing | Check you're on the production URL, not an older preview; hard-refresh. |
 | Copy button says "nothing copied" on the live site | Clipboard access needs HTTPS (Vercel provides it). Also check the browser allows clipboard writes for the site. |
+| `externally-managed-environment` during install | Use the `.venv` install/build commands in `vercel.json` (see step 3). |
 | Photos missing | The `.jpg` files must be committed in `images/`, or Option B must be run from a folder that has them. |

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.4.0 — 2026-11-30
+- New template **Linehaul — Logistics & freight** (`linehaul`): 11 blocks from three chartertransport.com pages (navbar3, header7–8, feature11, layout10–13, faq5, consent1, footer3). +/− expand interactions, hover zoom and scroll reveal verified on the Webflow runtime. Accessible pager script and cookie-consent UI. New **Utility** category.
+- Image registry: `truck-highway`, `warehouse-dock`, `freight-loading` slots with prompts.
+- `vercel.json` builds the Linehaul generator.
+
 ## v1.3.0 — 2026-11-30
 - New template **Altitude — Medical & emergency services** (`altitude`): 24 blocks from an angelmedflight.com structure audit (navbar2, header5–6, cta2–3, feature9–10, process4, layout4–9, stats3, testimonial3, faq4, logo3, contact4–6, blog4–5, footer2). Accordion, scroll reveals, hover nudge and hover zoom verified on the Webflow runtime. Accessible tabs and callback popup scripts.
 - Image registry: four new slots (`medical-crew`, `aircraft-exterior`, `patient-care`, `city-skyline`) with generation prompts.

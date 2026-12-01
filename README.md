@@ -8,10 +8,11 @@ A Relume-style library: browse blocks by category or template, preview them at d
 |---|---|---|
 | Clearance — SaaS / B2B services (`saas-b2b`) | Global + 47 | Section patterns from 3rddegreescreening.com (homepage and Small Business page), rebuilt as a neutral wireframe with placeholder copy and library images. See `templates/saas-b2b/ANALYSIS.md`. |
 | Altitude — Medical & emergency services (`altitude`) | Global + 24 | Section patterns from angelmedflight.com, rebuilt with original colours, placeholder copy and library images. See `templates/altitude/ANALYSIS.md`. |
+| Linehaul — Logistics & freight (`linehaul`) | Global + 11 | Section patterns from three chartertransport.com pages (home, coast-to-coast, service areas), rebuilt with original colours and placeholder copy. See `templates/linehaul/ANALYSIS.md`. |
 | Come See Why — Light at dusk (`csw-redesign`) | Global + 11 | The csw-redesign homepage, with its live copy preserved. |
 | Come See Why — Client-First refactor (`csw-client-first`) | Global + 11 | The current homepage layout restructured to Client-First. |
 
-Categories: Navbar, Hero Header, How It Works, Feature, Stats, Layout, Signup Form, Logo List, Testimonial, Pricing, Blog, Contact, CTA, Footer.
+Categories: Navbar, Hero Header, How It Works, Feature, Stats, Layout, Signup Form, Logo List, Testimonial, Pricing, FAQ, Blog, Contact, CTA, Utility, Footer.
 
 ## Version control
 
@@ -50,7 +51,7 @@ The two csw templates use their existing Webflow CDN images and aren't affected.
 
 ## Pasting
 
-1. **Add the fonts.** In Site Settings → Fonts, add the template's fonts: Inter for saas-b2b; Manrope for altitude; Fraunces and Work Sans for csw-redesign.
+1. **Add the fonts.** In Site Settings → Fonts, add the template's fonts: Inter for saas-b2b; Manrope for altitude; Archivo for linehaul; Fraunces and Work Sans for csw-redesign.
 2. **Paste Global styles first.** Select Body and paste the template's **Global styles** block, once per project.
 3. **Paste the navbar.** Select `global-styles`, then paste.
 4. **Paste sections.** Select `main-wrapper` and paste the first section, then select each section and paste the next one after it.
