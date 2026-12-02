@@ -11,6 +11,14 @@ Product landing page with a scroll-driven Three.js hero. Original design: placeh
 | cta5 | CTA | Buy band with price, add to cart and reassurance notes |
 | footer6 | Footer | Brand, three link columns, legal row |
 
+## Client-First structure
+Every block follows Finsweet Client-First (audit: `python tools/client_first_audit.py templates/vessel/index.html templates/vessel/style.css`, 0 issues).
+- Sections: `section_[name]` > `padding-global` > `container-large` > `padding-section-*` > component. The 3D hero uses `section_product1-hero` and `section_product1-detail`, each with this full chain.
+- `product1_component` wraps both sections because one canvas has to span them. It is the component root of the block; paste it as one piece.
+- Custom classes use folder naming (`product1_slot`, `feature19_card`), variants are combo classes (`button is-large`, `product1_swatch-dot is-clay`), and utilities are never stacked on custom classes.
+- Utilities: `padding-global`, `container-large`, `padding-section-small/medium/large`, `margin-bottom` + `margin-*`, `max-width-*`, `align-center`, `text-align-center`, `heading-style-h*`, `text-size-*`, `text-style-*`, `button`, `button-group`, `icon-embed-*`, `hide`.
+- Sizes in rem; breakpoints at 991, 767 and 479px only.
+
 ## How the 3D hero works
 - **Structure:** `product1_component` wraps both sections. A sticky full-viewport `product1_canvas` sits behind the text layer, so headings and buttons always stay above the model.
 - **Slots:** two measuring boxes mark where the tumbler sits, `[data-slot="start"]` (hero, right column) and `[data-slot="end"]` (detail, left column). Each frame, the script places the model between them according to scroll progress, so it follows any layout you build in Webflow, including the stacked mobile layout.

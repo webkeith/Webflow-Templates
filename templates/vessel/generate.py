@@ -183,6 +183,7 @@ def product1():
   <section class="section_product1-hero" id="main">
     <div class="padding-global">
       <div class="container-large">
+        <div class="padding-section-medium">
         <div class="product1_hero">
           <div class="product1_content">
             <p class="text-style-tagline">Product eyebrow</p>
@@ -193,12 +194,14 @@ def product1():
           </div>
           {slot('start', '3D placeholder model')}
         </div>
+        </div>
       </div>
     </div>
   </section>
   <section class="section_product1-detail" id="product1-detail">
     <div class="padding-global">
       <div class="container-large">
+        <div class="padding-section-large">
         <div class="product1_detail">
           {slot('end', '3D placeholder model')}
           <div class="product1_content">
@@ -209,6 +212,7 @@ def product1():
             <div class="product1_colors"><p class="product1_colors-label">Colour</p><div class="product1_swatches">{swatches}</div></div>
             <div class="button-group"><a href="#" class="button is-inverse-solid">Add to cart</a><a href="#" class="button is-inverse">Compare sizes</a></div>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -230,10 +234,14 @@ def feature19():
   <div class="padding-global">
     <div class="container-large">
       <div class="padding-section-large">
-        <div class="section-header is-center">
-          <p class="text-style-tagline">Why it works</p>
-          <h2 class="heading-style-h2">Proof points headline</h2>
-          <p class="text-size-medium text-style-muted">Short intro to the three numbers that matter most.</p>
+        <div class="margin-bottom margin-xxlarge">
+          <div class="text-align-center">
+            <div class="max-width-large align-center">
+              <div class="margin-bottom margin-small"><p class="text-style-tagline">Why it works</p></div>
+              <div class="margin-bottom margin-small"><h2 class="heading-style-h2">Proof points headline</h2></div>
+              <p class="text-size-medium text-style-muted">Short intro to the three numbers that matter most.</p>
+            </div>
+          </div>
         </div>
         <div class="feature19_list">{cards}
         </div>

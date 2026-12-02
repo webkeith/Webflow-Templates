@@ -20,6 +20,10 @@ A copy-paste section library for Webflow: browse blocks by category or template,
 
 Categories: Navbar, Hero Header, How It Works, Feature, Stats, Layout, Signup Form, Logo List, Testimonial, Pricing, FAQ, Blog, Contact, Events, CTA, Utility, Footer.
 
+## Client-First check
+
+Run `python tools/client_first_audit.py templates/<slug>/index.html templates/<slug>/style.css` to check a template's section structure, class naming, utility stacking and utility CSS.
+
 ## Version control
 
 To host it, see **[VERCEL_GUIDE.md](VERCEL_GUIDE.md)**. See **[GIT_GUIDE.md](GIT_GUIDE.md)** for the first commit, pushing to GitHub, the daily workflow, branches, releases, and optional hosting on GitHub Pages. Changes are listed in **[CHANGELOG.md](CHANGELOG.md)**.

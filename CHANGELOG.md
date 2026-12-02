@@ -1,7 +1,8 @@
 # Changelog
 
 ## v1.9.0 (2026-12-02)
-- New template **Vessel** (`vessel`): product landing page with a scroll-driven Three.js hero (product1) where a placeholder tumbler rotates in 3D and travels from the hero into the detail section. Plus navbar6, feature19, cta5 and footer6. Placeholder image `tumbler-placeholder` for the Designer and fallbacks.
+- New template **Vessel** (`vessel`): product landing page with a scroll-driven Three.js hero (product1) where a placeholder tumbler rotates in 3D and travels from the hero into the detail section. Plus navbar6, feature19, cta5 and footer6. Placeholder image `tumbler-placeholder` for the Designer and fallbacks. Client-First structure audited (0 issues).
+- `tools/client_first_audit.py`: checks a template's section structure, naming, utility stacking and utility CSS.
 
 ## v1.8.0 (2026-12-02)
 - New template **Meridian** (`meridian`): 7 new blocks from three sacaa.cc pages (navbar5, header12, header13, layout18, feature18, event1, footer5). Scroll reveals, hover zoom and arrow nudges verified on the Webflow runtime. New **Events** category.
