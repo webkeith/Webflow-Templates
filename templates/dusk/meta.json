@@ -8,7 +8,7 @@
     {
       "key": "navbar",
       "selector": "header.navbar_component",
-      "name": "Navbar — ivory with mega dropdowns",
+      "name": "Navbar: ivory with mega dropdowns",
       "category": "Navbar",
       "desc": "Sticky ivory bar, Topics and Learn full-width dropdowns, links, Start Here.",
       "nav": true
@@ -16,28 +16,28 @@
     {
       "key": "hero",
       "selector": "section.section_hero",
-      "name": "Hero — cinematic photo + gradient",
+      "name": "Hero: cinematic photo + gradient",
       "category": "Hero Header",
       "desc": "Full-bleed photo with left gradient; stacks photo-over-text on mobile. CSS load reveal (reduced-motion safe)."
     },
     {
       "key": "paths",
       "selector": "section.section_paths",
-      "name": "Paths — sticky header + row list",
+      "name": "Paths: sticky header + row list",
       "category": "Feature",
       "desc": "5/7 split; six full-row links with gold accent bar on hover/focus."
     },
     {
       "key": "topics",
       "selector": "section.section_topics",
-      "name": "Topics — copy + link pills",
+      "name": "Topics: copy + link pills",
       "category": "Layout",
       "desc": "Copy and CTA beside 12 pill links."
     },
     {
       "key": "cards",
       "selector": "section.section_cards",
-      "name": "Cards — header + six topic cards",
+      "name": "Cards: header + six topic cards",
       "category": "Feature",
       "desc": "Header with CTA, 3:2 image cards, mobile-only bottom CTA.",
       "ix": [
@@ -51,28 +51,28 @@
     {
       "key": "statement",
       "selector": "section.section_statement",
-      "name": "Statement — statement with rule",
+      "name": "Statement: statement with rule",
       "category": "Layout",
       "desc": "Midnight section: heading + buttons left, long-form statement right."
     },
     {
       "key": "spotlight",
       "selector": "section.section_spotlight",
-      "name": "Spotlight — image + text",
+      "name": "Spotlight: image + text",
       "category": "Layout",
       "desc": "Rounded image beside tagline, heading, body, button."
     },
     {
       "key": "interlude",
       "selector": "section.section_interlude",
-      "name": "Interlude — centered interlude",
+      "name": "Interlude: centered interlude",
       "category": "CTA",
       "desc": "Sand section, decorative mark, centered copy and button."
     },
     {
       "key": "blog",
       "selector": "section.section_blog",
-      "name": "Blog — three posts",
+      "name": "Blog: three posts",
       "category": "Blog",
       "desc": "Header with button, three stretched-link post cards.",
       "ix": [
@@ -86,14 +86,14 @@
     {
       "key": "cta",
       "selector": "section.section_cta",
-      "name": "CTA — photo bookend",
+      "name": "CTA: photo bookend",
       "category": "CTA",
       "desc": "Hero photo under midnight overlay, centered copy, two buttons."
     },
     {
       "key": "footer",
       "selector": "footer.footer_component",
-      "name": "Footer — brand + two columns",
+      "name": "Footer: brand + two columns",
       "category": "Footer",
       "desc": "Logo, description, two link columns, legal row."
     }

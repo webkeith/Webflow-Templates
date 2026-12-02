@@ -57,10 +57,10 @@
       var raw = document.getElementById(b.dataset.copy).textContent;
       var ok = copy('application/json', adaptForWebflow(withImages(raw)));
       var r = document.querySelector('[data-result="' + b.dataset.copy + '"]');
-      if (r) r.textContent = ok ? 'Copied — paste in Webflow' : 'Copy blocked';
-      if (!ok) return say('Copy blocked — open this page directly in Chrome or Edge');
+      if (r) r.textContent = ok ? 'Copied. Paste in Webflow' : 'Copy blocked';
+      if (!ok) return say('Copy blocked. Open this page directly in Chrome or Edge');
       if (raw.indexOf('__LIBIMG:') !== -1 && !Object.keys(urls).length) return say('Copied. Image URLs aren’t set yet, so images point at local files.');
-      return say('Copied — paste in the Webflow Designer');
+      return say('Copied. Paste in the Webflow Designer');
     }
     if (b.dataset.copyHtml) {
       return say(copy('text/plain', withImages(JSON.parse(document.getElementById(b.dataset.copyHtml).textContent))) ? 'HTML copied' : 'Copy blocked');
@@ -99,7 +99,7 @@
     else {
       try {
         var d = JSON.parse(json);
-        msg = 'OK — Webflow data found: ' + d.payload.nodes.length + ' elements, ' + d.payload.styles.length + ' classes, ' + ((d.payload.ix2 && d.payload.ix2.events.length) || 0) + ' interaction triggers.';
+        msg = 'OK: Webflow data found: ' + d.payload.nodes.length + ' elements, ' + d.payload.styles.length + ' classes, ' + ((d.payload.ix2 && d.payload.ix2.events.length) || 0) + ' interaction triggers.';
       } catch (err) { msg = 'Clipboard has data but it is not valid JSON: ' + err.message; }
     }
     inspOut.textContent = msg;
@@ -133,8 +133,8 @@
           if (i > 0 && byId[n.classes[i - 1]] && (byId[n.classes[i - 1]].children || []).indexOf(id) === -1) linked = false;
         });
       });
-      li(allCombo ? 'ok' : 'diff', allCombo ? 'Every class after the first is a combo (comb "&") — matches the library.' : 'Webflow stored a non-combo class after the first one — the library will need an update. Please send the sample.');
-      li(linked ? 'ok' : 'diff', linked ? 'Each combo is listed in the previous class’s children — matches the library.' : 'Combos are not listed in the previous class’s children — the library adds that link. Please send the sample.');
+      li(allCombo ? 'ok' : 'diff', allCombo ? 'Every class after the first is a combo (comb "&"). Matches the library.' : 'Webflow stored a non-combo class after the first one, the library will need an update. Please send the sample.');
+      li(linked ? 'ok' : 'diff', linked ? 'Each combo is listed in the previous class’s children. Matches the library.' : 'Combos are not listed in the previous class’s children, the library adds that link. Please send the sample.');
     } else {
       li('info', 'No element with a combo class in this copy, so combo encoding could not be checked.');
     }
@@ -145,7 +145,7 @@
       return null;
     }
     var idPat = events.every(function (e) { return /^e(-\d+)?$/.test(e.id); }) && (ix.actionLists || []).every(function (a) { return /^a(-\d+)?$/.test(a.id); });
-    li(idPat ? 'ok' : 'diff', idPat ? 'Event and action-list ids use e-N / a-N — matches the library.' : 'Interaction ids use a different pattern: ' + events[0].id + ' / ' + ((ix.actionLists || [])[0] || {}).id + '. Please send the sample.');
+    li(idPat ? 'ok' : 'diff', idPat ? 'Event and action-list ids use e-N / a-N. Matches the library.' : 'Interaction ids use a different pattern: ' + events[0].id + ' / ' + ((ix.actionLists || [])[0] || {}).id + '. Please send the sample.');
 
     var formats = {}, prefix = null;
     events.forEach(function (e) {
@@ -161,20 +161,20 @@
       li('diff', 'Webflow references pasted elements as "pageId|elementId". Saved: future copies will use that format.');
     } else if (formats.bare && !formats.prefixed) {
       result = { targetIdFormat: 'bare' };
-      li('ok', 'Webflow references pasted elements by their element id — matches the library.');
+      li('ok', 'Webflow references pasted elements by their element id. Matches the library.');
     }
     if (formats.other) li('diff', 'Some triggers point outside the copied elements (' + formats.other.slice(0, 3).join(', ') + '). Page triggers are expected here; they are never pasted.');
 
     var cls = events.filter(function (e) { return e.target && e.target.appliesTo === 'CLASS'; });
     if (cls.length) {
       var chainOk = cls.every(function (e) { return (e.target.styleBlockIds || []).every(function (g) { return byId[g]; }); });
-      li(chainOk ? 'ok' : 'diff', chainOk ? 'Class triggers list the class chain in styleBlockIds — matches the library.' : 'Class triggers reference classes that are not in the copy. Please send the sample.');
+      li(chainOk ? 'ok' : 'diff', chainOk ? 'Class triggers list the class chain in styleBlockIds. Matches the library.' : 'Class triggers reference classes that are not in the copy. Please send the sample.');
     } else {
       li('info', 'No class-based trigger in this copy (element triggers only).');
     }
     var guidsOk = true;
     (ix.actionLists || []).forEach(function (a) { (a.actionItemGroups || []).forEach(function (g) { g.actionItems.forEach(function (it) { var t = it.config.target || {}; (t.selectorGuids || []).forEach(function (x) { if (!byId[x]) guidsOk = false; }); }); }); });
-    li(guidsOk ? 'ok' : 'diff', guidsOk ? 'Action targets use selector + selectorGuids from the copied classes — matches the library.' : 'Action targets reference classes outside the copy.');
+    li(guidsOk ? 'ok' : 'diff', guidsOk ? 'Action targets use selector + selectorGuids from the copied classes. Matches the library.' : 'Action targets reference classes outside the copy.');
     return result;
   }
 

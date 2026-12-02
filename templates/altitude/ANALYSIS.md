@@ -1,4 +1,4 @@
-# Altitude — Medical & emergency services
+# Altitude: Medical & emergency services
 
 Section patterns analysed from angelmedflight.com on 30 Nov 2026 (structure only).
 - **No source content:** no copy, photos, icons or brand colours were used. Palette, icons and placeholder text are original.

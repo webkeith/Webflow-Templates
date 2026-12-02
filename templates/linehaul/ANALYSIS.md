@@ -1,4 +1,4 @@
-# Linehaul — Logistics & freight
+# Linehaul: Logistics & freight
 
 Section patterns from chartertransport.com, SCOPE = pages, fetched 30 Nov 2026 (structure only).
 - **No source content:** no copy, photos, icons or brand colours were used. The asphalt and signal-amber palette, Archivo font, icons and placeholder copy are original.
@@ -7,8 +7,8 @@ Section patterns from chartertransport.com, SCOPE = pages, fetched 30 Nov 2026 (
 ## Pages
 | URL | Status | Sections taken | Skipped |
 |---|---|---|---|
-| `/` | 200 | Hero, solutions + expandable cards, services slider, transit zones, FAQ | — |
-| `/coast-to-coast` | 200 | Page header, service split | — |
+| `/` | 200 | Hero, solutions + expandable cards, services slider, transit zones, FAQ | None |
+| `/coast-to-coast` | 200 | Page header, service split | None |
 | `/services-areas` | 200 | Page header; map (inferred) | Main content not in the fetched text |
 
 Shared: cookie banner + preference center, skip link, navbar, footer with newsletter.

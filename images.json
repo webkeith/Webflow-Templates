@@ -3,7 +3,7 @@
     "file": "placeholder.svg",
     "alt": "",
     "ratio": "3:2",
-    "use": "Any image slot — fallback for every key below until its photo exists (SVG; PNG and WebP copies are also in images/)",
+    "use": "Any image slot: fallback for every key below until its photo exists (SVG; PNG and WebP copies are also in images/)",
     "status": "ready"
   },
   "hero-team": {
@@ -193,6 +193,66 @@
     "use": "Placeholder wordmark (white) for navbars and footers",
     "alt": "Logo",
     "prompt": "Replace with your own SVG logo.",
+    "figma": "",
+    "status": "ready"
+  },
+  "container-ship": {
+    "file": "container-ship.jpg",
+    "ratio": "16:9",
+    "size": "1536×864",
+    "use": "Full-bleed hero backgrounds, service cards",
+    "alt": "Container ship at sea at dusk",
+    "prompt": "Large container ship stacked with plain unbranded multicoloured containers sailing on open sea at dusk, seen from a slight aerial angle, wide composition with calm water. Documentary photograph, soft natural light, muted navy and warm coral accents, 35mm lens. No text, no logos, no company names or markings on ships, containers or aircraft, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "port-containers": {
+    "file": "port-containers.jpg",
+    "ratio": "4:3",
+    "size": "1536×1152",
+    "use": "Service and offering cards",
+    "alt": "Stacked shipping containers and cranes at a port",
+    "prompt": "Rows of stacked plain shipping containers beneath gantry cranes at a modern port terminal, overcast morning light, geometric composition. Documentary photograph, soft natural light, muted navy and warm coral accents, 35mm lens. No text, no logos, no company names or markings on ships, containers or aircraft, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "air-cargo": {
+    "file": "air-cargo.jpg",
+    "ratio": "4:3",
+    "size": "1536×1152",
+    "use": "Air freight service cards",
+    "alt": "Cargo pallets being loaded into a freighter aircraft",
+    "prompt": "Unmarked cargo aircraft on the apron with its nose door open while covered pallets are loaded on a scissor lift, early evening light. Documentary photograph, soft natural light, muted navy and warm coral accents, 35mm lens. No text, no logos, no company names or markings on ships, containers or aircraft, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "business-networking": {
+    "file": "business-networking.jpg",
+    "ratio": "16:9",
+    "size": "1536×864",
+    "use": "Full-bleed hero backgrounds",
+    "alt": "Business professionals networking at an international reception",
+    "prompt": "Diverse group of business professionals talking in small groups at an evening reception in a modern venue, warm lighting, candid, faces partly turned, wide composition with darker left side. Documentary photograph, warm natural light, midnight blue and brass accents, 35mm lens, shallow depth of field. No text, no logos, no flags, no name badges legible, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "conference-stage": {
+    "file": "conference-stage.jpg",
+    "ratio": "4:3",
+    "size": "1536×1152",
+    "use": "Event and engagement feature cards",
+    "alt": "Audience listening to a speaker at a business conference",
+    "prompt": "View from the back of an audience at a business conference, a speaker on a softly lit stage, rows of attendees in silhouette, warm stage light. Documentary photograph, warm natural light, midnight blue and brass accents, 35mm lens, shallow depth of field. No text, no logos, no flags, no name badges legible, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "tumbler-placeholder": {
+    "file": "tumbler-placeholder.svg",
+    "ratio": "3:5",
+    "size": "240×400",
+    "use": "Static fallback for the Vessel 3D tumbler (Designer, reduced motion, no WebGL). Replace with a product photo or render.",
+    "alt": "Placeholder tumbler model",
+    "prompt": "Replace with a transparent-background product render of your tumbler.",
     "figma": "",
     "status": "ready"
   }

@@ -1,6 +1,6 @@
-# clearance — source analysis (3rddegreescreening.com homepage)
+# clearance: source analysis (3rddegreescreening.com homepage)
 
-Read on 26 Nov 2026 from the live page's content and structure. I couldn't inspect the rendered visuals (colours, type, spacing): browser access needed a permission click that timed out. So this template reproduces **section patterns only**, in a neutral Relume-style wireframe with placeholder copy and placeholder media. It carries none of 3rd Degree's copy, logos, images or brand styling.
+Read on 26 Nov 2026 from the live page's content and structure. I couldn't inspect the rendered visuals (colours, type, spacing): browser access needed a permission click that timed out. So this template reproduces **section patterns only**, in a neutral wireframe with placeholder copy and placeholder media. It carries none of 3rd Degree's copy, logos, images or brand styling.
 
 ## Page anatomy → blocks
 
@@ -40,16 +40,16 @@ Read on 27 Nov 2026. Sections already covered by existing blocks were not duplic
 |---|---|---|---|
 | Hero: tagline, H1, two buttons, image anchored to the section bottom, floating "check complete" card, four accreditation badges | Split hero, status card, trust band | `header2` | `feature-laptop` |
 | "Why choose": five benefits around a central illustration | Benefits around a central image | `feature4` | `workspace-flatlay` |
-| Four stats with value, label and detail | Big-number band | `stats1` | — |
-| "How it works": four horizontal steps | Horizontal numbered steps (scroll reveal) | `process2` | — |
+| Four stats with value, label and detail | Big-number band | `stats1` | None |
+| "How it works": four horizontal steps | Horizontal numbered steps (scroll reveal) | `process2` | None |
 | "What you get": three alternating rows with highlighted takeaways | Alternating image rows | `layout3` | `architecture`, `portrait-support`, `meeting-conversation` |
 | Newsletter: image, heading, email signup | Newsletter with image | `signup2` | `landscape-dusk` |
 
 All copy is placeholder text. The source's accreditation logos and the US flag are replaced with neutral icons.
 
-## Clearance expansion — full-site audit (27 Nov 2026)
+## Clearance expansion: full-site audit (27 Nov 2026)
 
-The template is renamed **Clearance — SaaS / B2B services** (slug unchanged: `clearance`, so existing block ids and copied JSON keep working). 26 blocks were added from a full-site audit (32 pages fetched; families sampled: services 2/21, industries 2/21, state guides 1/51, articles 1/71+, case studies 1/4). The full section catalog, page assembly map and build spec are in the "3rd Degree Screening — Webflow template audit & build spec" doc.
+The template is renamed **Clearance, SaaS / B2B services** (slug unchanged: `clearance`, so existing block ids and copied JSON keep working). 26 blocks were added from a full-site audit (32 pages fetched; families sampled: services 2/21, industries 2/21, state guides 1/51, articles 1/71+, case studies 1/4). The full section catalog, page assembly map and build spec are in the "3rd Degree Screening, Webflow template audit & build spec" doc.
 
 ### Page → block map (new blocks)
 | Source page(s) | Blocks |

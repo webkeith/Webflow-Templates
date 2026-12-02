@@ -8,7 +8,7 @@
     {
       "key": "navbar3",
       "selector": "header.navbar3_component",
-      "name": "Navbar — dark bar, three dropdowns, login + quote",
+      "name": "Navbar: dark bar, three dropdowns, login + quote",
       "category": "Navbar",
       "desc": "Skip link, logo, Home, three dropdowns, two links, login text link and quote button; drawer under 992px.",
       "nav": true
@@ -16,14 +16,14 @@
     {
       "key": "header7",
       "selector": "section.section_header7",
-      "name": "Header — full-bleed photo hero, uppercase headline",
+      "name": "Header: full-bleed photo hero, uppercase headline",
       "category": "Hero Header",
       "desc": "Background photo with dark gradient, tagline, uppercase H1, lead, supporting line and two buttons; CSS rise-in on load (reduced-motion safe)."
     },
     {
       "key": "feature11",
       "selector": "section.section_feature11",
-      "name": "Feature — intro + expandable image cards",
+      "name": "Feature: intro + expandable image cards",
       "category": "Feature",
       "desc": "Intro text beside a photo, then three image cards whose descriptions expand with a +/− toggle; image zooms on hover.",
       "ix": [
@@ -124,14 +124,14 @@
     {
       "key": "layout10",
       "selector": "section.section_layout10",
-      "name": "Layout — numbered services slider",
+      "name": "Layout: numbered services slider",
       "category": "Layout",
       "desc": "Header with prev/next arrows and numbered pager (01–04); each slide shows title, copy, link and photo. Accessible tabs script; all slides show if it is missing."
     },
     {
       "key": "layout11",
       "selector": "section.section_layout11",
-      "name": "Layout — transit-time zones",
+      "name": "Layout: transit-time zones",
       "category": "Layout",
       "desc": "Header with quote button, numbered zone tabs and zone cards listing states. Add the is-grid combo to layout11_component to show all zones at once.",
       "ix": [
@@ -174,7 +174,7 @@
     {
       "key": "faq5",
       "selector": "section.section_faq5",
-      "name": "FAQ — heading left, accordion right",
+      "name": "FAQ: heading left, accordion right",
       "category": "FAQ",
       "desc": "Uppercase heading beside a five-question accordion with +/− swap.",
       "ix": [
@@ -270,35 +270,35 @@
     {
       "key": "header8",
       "selector": "section.section_header8",
-      "name": "Header — page header with label + notice",
+      "name": "Header: page header with label + notice",
       "category": "Hero Header",
       "desc": "Small section label, H1, intro and a highlighted notice line on a tinted band."
     },
     {
       "key": "layout12",
       "selector": "section.section_layout12",
-      "name": "Layout — service split with checklist",
+      "name": "Layout: service split with checklist",
       "category": "Layout",
       "desc": "Headline, two paragraphs, lead-in, two-column checklist and quote button beside a tall photo."
     },
     {
       "key": "layout13",
       "selector": "section.section_layout13",
-      "name": "Layout — service-area tile map + zone legend",
+      "name": "Layout: service-area tile map + zone legend",
       "category": "Layout",
       "desc": "Dark section: intro and colour legend beside a tile map whose tiles link to regions (inferred from the source)."
     },
     {
       "key": "consent1",
       "selector": "section.section_consent1",
-      "name": "Utility — cookie banner + preference center",
+      "name": "Utility: cookie banner + preference center",
       "category": "Utility",
       "desc": "Paste once per site. Banner with Accept all / Preferences; dialog with category switches, Reject all, Allow all, Save. Stores the choice in localStorage and fires a 'consentchange' event. Shows inline if the script is missing."
     },
     {
       "key": "footer3",
       "selector": "footer.footer3_component",
-      "name": "Footer — contacts, links, socials, newsletter",
+      "name": "Footer: contacts, links, socials, newsletter",
       "category": "Footer",
       "desc": "Contact rows with icons, quick links, social icons and an inline newsletter form; cookie-preferences link."
     }

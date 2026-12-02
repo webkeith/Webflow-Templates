@@ -31,6 +31,9 @@ jobs:
           python templates/altitude/generate.py
           python templates/linehaul/generate.py
           python templates/keystone/generate.py
+          python templates/tradewind/generate.py
+          python templates/meridian/generate.py
+          python templates/vessel/generate.py
       - name: Build the library
         run: python build.py
       - uses: actions/upload-pages-artifact@v3

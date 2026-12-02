@@ -80,7 +80,7 @@ def navbar2():
             <a href="#" class="navbar2_dropdown-toggle" aria-expanded="false" aria-controls="navbar2-dd-{gi}"><span>{label}</span>{icon('chevron', 'navbar2_chevron')}</a>
             <nav class="navbar2_dropdown-list" id="navbar2-dd-{gi}" aria-label="{label}">{links}</nav>
           </div>'''
-    msg = 'Announcement: short service update goes here — call the 24/7 line for the fastest help.'
+    msg = 'Announcement: short service update goes here. Call the 24/7 line for the fastest help.'
     return f'''
 <header class="navbar2_component">
   <div class="navbar2_announcement" role="region" aria-label="Announcement">
@@ -124,7 +124,7 @@ def header5():
         <div class="header5_content">
           <p class="text-style-tagline is-accent">Hero tagline</p>
           <h1 class="heading-style-h1">Hero headline that reassures and states the outcome</h1>
-          <p class="text-size-medium text-style-muted">Hero description: who you help, how fast, and where — one or two calm, specific sentences.</p>
+          <p class="text-size-medium text-style-muted">Hero description: who you help, how fast and where, in one or two calm, specific sentences.</p>
           <div class="header5_actions">
             <a href="{TEL}" class="button is-accent is-large">{icon('phone', 'icon-1x1-xsmall')}<span>Call for immediate help</span></a>
             {phone_block()}
@@ -661,7 +661,7 @@ def blog5():
             <div class="blog5_image-wrapper">{img('blog5_image', k, 'Patient story cover photo')}</div>
             <div class="blog5_content">
               <h2 class="heading-style-h4">Patient story name {W[i]}</h2>
-              <p class="text-style-muted">Story excerpt: the situation, the challenge, and how the journey ended — two or three sentences.</p>
+              <p class="text-style-muted">Story excerpt: the situation, the challenge and how the journey ended, in two or three sentences.</p>
               <span class="button is-link">Read the story {ARROW}</span>
             </div>
           </a>''' for i, k in enumerate(['patient-care', 'medical-crew']))
@@ -717,7 +717,7 @@ def build():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Altitude — Medical &amp; emergency services</title>
+<title>Altitude: Medical &amp; emergency services</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="style.css">

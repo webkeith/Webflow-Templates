@@ -660,19 +660,19 @@ class IX:
                     'media': spec.get('media', ['main', 'medium'])}
             kind, media = 'hover', spec['media']
         if kind == 'hover':
-            a = self.action_list(f'{title} — hover in', [spec['in']])
-            b = self.action_list(f'{title} — hover out', [spec['out']])
+            a = self.action_list(f'{title}: hover in', [spec['in']])
+            b = self.action_list(f'{title}: hover out', [spec['out']])
             self.pair('MOUSE_OVER', 'MOUSE_OUT', spec['trigger'], a, b, media)
             return f'Mouse hover on .{spec["trigger"]}', ('main' not in media or 'small' in media)
         if kind == 'click':
             groups = ([spec['initial']] if spec.get('initial') else []) + [spec['first']]
-            a = self.action_list(f'{title} — first click', groups, initial=bool(spec.get('initial')))
-            b = self.action_list(f'{title} — second click', [spec['second']])
+            a = self.action_list(f'{title}: first click', groups, initial=bool(spec.get('initial')))
+            b = self.action_list(f'{title}: second click', [spec['second']])
             self.pair('MOUSE_CLICK', 'MOUSE_SECOND_CLICK', spec['trigger'], a, b, media)
             return f'Mouse click (tap) on .{spec["trigger"]}', False
         if kind == 'scroll-into-view':
             groups = [spec['initial'], spec['animate']]
-            a = self.action_list(f'{title} — scroll into view', groups, initial=True)
+            a = self.action_list(f'{title}: scroll into view', groups, initial=True)
             cfg = {'loop': False, 'playInReverse': False, 'scrollOffsetValue': spec.get('offset', 10), 'scrollOffsetUnit': '%',
                    'delay': None, 'direction': None, 'effectIn': None}
             ev = self.event('SCROLL_INTO_VIEW', spec['trigger'], a, media, cfg)

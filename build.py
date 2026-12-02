@@ -8,8 +8,8 @@ ROOT = Path(__file__).parent
 DIST = ROOT / 'dist'
 (DIST / 'json').mkdir(parents=True, exist_ok=True)
 
-TEMPLATE_ORDER = ['clearance', 'altitude', 'linehaul', 'keystone', 'dusk', 'lantern']
-CATEGORY_ORDER = ['Navbar', 'Hero Header', 'How It Works', 'Feature', 'Stats', 'Layout', 'Signup Form', 'Logo List', 'Testimonial', 'Pricing', 'FAQ', 'Blog', 'Contact', 'CTA', 'Utility', 'Footer']
+TEMPLATE_ORDER = ['clearance', 'altitude', 'linehaul', 'keystone', 'tradewind', 'meridian', 'vessel', 'dusk', 'lantern']
+CATEGORY_ORDER = ['Navbar', 'Hero Header', 'How It Works', 'Feature', 'Stats', 'Layout', 'Signup Form', 'Logo List', 'Testimonial', 'Pricing', 'FAQ', 'Blog', 'Contact', 'Events', 'CTA', 'Utility', 'Footer']
 
 import shutil, re as _re
 REGISTRY = json.loads((ROOT / 'images.json').read_text())
@@ -95,18 +95,18 @@ def test_payload(markup, ix=False):
     return data
 
 TESTS = [
-    ('t1', 'Div + text', test_payload('<div class="t-box">Test 1 — div with text</div>')),
+    ('t1', 'Div + text', test_payload('<div class="t-box">Test 1: div with text</div>')),
     ('t2', 'Heading, paragraph, text link, button', test_payload('<div class="t-box"><h2>Test 2</h2><p>Paragraph text.</p><a href="#">Text link</a> <a href="#" class="t-button">Button</a></div>')),
-    ('t3', 'Combo class + hover + mobile style', test_payload('<div class="t-box is-dark">Test 3 — combo is-dark, hover turns green</div>')),
-    ('t4', 'Section element', test_payload('<section class="t-box">Test 4 — section tag</section>')),
-    ('t5', 'List', test_payload('<ul class="t-box"><li>Test 5 — item one</li><li>Item two</li></ul>')),
+    ('t3', 'Combo class + hover + mobile style', test_payload('<div class="t-box is-dark">Test 3: combo is-dark, hover turns green</div>')),
+    ('t4', 'Section element', test_payload('<section class="t-box">Test 4: section tag</section>')),
+    ('t5', 'List', test_payload('<ul class="t-box"><li>Test 5: item one</li><li>Item two</li></ul>')),
     ('t6', 'HTML embed (SVG icon)', test_payload('<div class="t-box"><span class="t-icon"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></div>')),
     ('t7', 'Image by URL', test_payload(f'<div class="t-box"><img class="t-image" src="{TEST_IMG}" alt="Test image"></div>')),
     ('t8', 'Embedded HTML form', test_payload('<div class="t-box" data-wf-embed><form><label for="t8">Email</label><input id="t8" type="email"><button type="submit">Send</button></form></div>')),
-    ('t9', 'Classic interaction — hover (mouse over/out)', test_payload('<div class="t-box"><div class="t-label">Test 9 — hover me: text scales up</div></div>', ix={'type': 'hover-zoom', 'trigger': 't-box', 'image': 't-label'})),
-    ('t10', 'Classic interaction — click (first/second click)', test_payload('<div class="t-box"><p class="t-label">Test 10 — click this box</p><div class="t-panel"><p>This panel collapses on the first click and opens again on the second.</p></div></div>', ix={'type': 'click', 'trigger': 't-box', 'first': [{'type': 'size', 'target': 't-panel', 'value': 0, 'duration': 300, 'easing': 'outQuart'}, {'type': 'opacity', 'target': 't-panel', 'value': 0, 'duration': 200}], 'second': [{'type': 'size', 'target': 't-panel', 'value': 'auto', 'duration': 300, 'easing': 'outQuart'}, {'type': 'opacity', 'target': 't-panel', 'value': 1, 'duration': 200}]})),
-    ('t11', 'Classic interaction — scroll into view', test_payload('<div class="t-box"><p class="t-label">Test 11 — fades up when scrolled into view</p></div>', ix={'type': 'scroll-into-view', 'trigger': 't-box', 'initial': [{'type': 'opacity', 'target': 't-label', 'value': 0}, {'type': 'move', 'target': 't-label', 'y': 20}], 'animate': [{'type': 'opacity', 'target': 't-label', 'value': 1, 'duration': 600, 'easing': 'outQuart'}, {'type': 'move', 'target': 't-label', 'y': 0, 'duration': 600, 'easing': 'outQuart'}]})),
-    ('t12', 'Combo classes — 2 and 3 classes, stacked utility', test_payload('<div class="t-box t-pad"><a href="#" class="t-button is-dark">Two classes</a> <a href="#" class="t-button is-dark is-large">Three classes</a></div>')),
+    ('t9', 'Classic interaction: hover (mouse over/out)', test_payload('<div class="t-box"><div class="t-label">Test 9: hover me: text scales up</div></div>', ix={'type': 'hover-zoom', 'trigger': 't-box', 'image': 't-label'})),
+    ('t10', 'Classic interaction: click (first/second click)', test_payload('<div class="t-box"><p class="t-label">Test 10: click this box</p><div class="t-panel"><p>This panel collapses on the first click and opens again on the second.</p></div></div>', ix={'type': 'click', 'trigger': 't-box', 'first': [{'type': 'size', 'target': 't-panel', 'value': 0, 'duration': 300, 'easing': 'outQuart'}, {'type': 'opacity', 'target': 't-panel', 'value': 0, 'duration': 200}], 'second': [{'type': 'size', 'target': 't-panel', 'value': 'auto', 'duration': 300, 'easing': 'outQuart'}, {'type': 'opacity', 'target': 't-panel', 'value': 1, 'duration': 200}]})),
+    ('t11', 'Classic interaction: scroll into view', test_payload('<div class="t-box"><p class="t-label">Test 11: fades up when scrolled into view</p></div>', ix={'type': 'scroll-into-view', 'trigger': 't-box', 'initial': [{'type': 'opacity', 'target': 't-label', 'value': 0}, {'type': 'move', 'target': 't-label', 'y': 20}], 'animate': [{'type': 'opacity', 'target': 't-label', 'value': 1, 'duration': 600, 'easing': 'outQuart'}, {'type': 'move', 'target': 't-label', 'y': 0, 'duration': 600, 'easing': 'outQuart'}]})),
+    ('t12', 'Combo classes: 2 and 3 classes, stacked utility', test_payload('<div class="t-box t-pad"><a href="#" class="t-button is-dark">Two classes</a> <a href="#" class="t-button is-dark is-large">Three classes</a></div>')),
 ]
 
 cats_present = [c for c in ['Global'] + CATEGORY_ORDER if any(b['category'] == c for b in blocks)]
@@ -125,7 +125,7 @@ def block_markup(b):
     more.append(f'<a class="link-btn" href="json/{k}.json" download>Download JSON</a>')
     ix = ''
     if b['ix_docs']:
-        rows = ''.join(f'<li><strong>{H.escape(n)}</strong> — {H.escape(t)}. {H.escape(d)}</li>' for n, t, d in b['ix_docs'])
+        rows = ''.join(f'<li><strong>{H.escape(n)}</strong>: {H.escape(t)}. {H.escape(d)}</li>' for n, t, d in b['ix_docs'])
         kinds = sorted({t.split(' on ')[0].split(' of ')[0] for _, t, _ in b['ix_docs']})
         ix = f'<details><summary><span class="badge">{H.escape(", ".join(kinds))} interaction</span></summary><ul class="ix_list">{rows}</ul></details>'
     if b.get('ix_unsupported'):
@@ -184,7 +184,7 @@ def image_row(key, img):
     elif img.get('ready'):
         state, ok = 'Photo ready', True
     elif img.get('figma'):
-        state, ok = 'Generated in Figma — export to images/', False
+        state, ok = 'Generated in Figma: export to images/', False
     else:
         state, ok = 'Using placeholder until generated', False
     figma = f' · <a href="{img["figma"]}" target="_blank" rel="noopener">Open in Figma</a> ({img.get("size", "")})' if img.get('figma') else ''
@@ -211,7 +211,7 @@ side_tools = (f'<li><button type="button" class="side_item" data-view="images">I
               + side_item('Paste checks', None, 'checks'))
 tpl_buttons = '<button type="button" class="segmented_btn" data-tpl="" aria-pressed="true">All templates</button>' + ''.join(
     f'<button type="button" class="segmented_btn" data-tpl="{t.meta["slug"]}" aria-pressed="false">{H.escape(t.meta["name"])}</button>' for t in templates)
-tpl_notes = ''.join(f'<li><strong>{H.escape(t.meta["name"])}</strong> — {H.escape(t.meta.get("source", ""))}. Fonts: {H.escape(t.meta.get("font_names", ""))}.</li>' for t in templates)
+tpl_notes = ''.join(f'<li><strong>{H.escape(t.meta["name"])}</strong>: {H.escape(t.meta.get("source", ""))}. Fonts: {H.escape(t.meta.get("font_names", ""))}.</li>' for t in templates)
 tests_html = ''.join(f'<li><button type="button" class="btn is-quiet" data-copy="wft-{k}">{k.upper()}</button><span>{H.escape(n)}</span><span class="test_result" data-result="wft-{k}"></span></li>' for k, n, _ in TESTS)
 
 page = (UI / 'template.html').read_text()

@@ -7,7 +7,7 @@ The library is a static site: `python build.py` writes everything to `dist/`. Ve
 - The repository pushed to GitHub (see `GIT_GUIDE.md`).
 - Your photos in `images/` (they're committed, so they deploy with the site).
 
-## Option A — Git integration (auto-deploy on push)
+## Option A: Git integration (auto-deploy on push)
 
 1. In Vercel: **Add New… → Project → Import** your `block-library` repository.
 2. **Framework preset:** "Other". Leave the root directory as `./`.
@@ -29,7 +29,7 @@ When you add a template with its own `generate.py`, add it to `buildCommand` in 
 - **`No module named venv`:** set the install command to `uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt` (`uv` ships in the build image).
 - **Anything else:** deploy with Option B meanwhile.
 
-## Option B — Deploy a locally built folder (CLI)
+## Option B: Deploy a locally built folder (CLI)
 
 ```bash
 npm i -g vercel            # once

@@ -660,7 +660,7 @@ def build():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SaaS / B2B services — wireframe template</title>
+<title>SaaS / B2B services: wireframe template</title>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="style.css">
 </head>

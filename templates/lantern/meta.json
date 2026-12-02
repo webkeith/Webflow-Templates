@@ -8,7 +8,7 @@
     {
       "key": "navbar",
       "selector": "header.navbar_component",
-      "name": "Navbar — white with mega dropdowns",
+      "name": "Navbar: white with mega dropdowns",
       "category": "Navbar",
       "desc": "Sticky white bar that tightens on scroll, Topics and Learn dropdowns, links, Start Here.",
       "nav": true
@@ -16,14 +16,14 @@
     {
       "key": "hero",
       "selector": "section.section_home-hero",
-      "name": "Hero — split with right photo",
+      "name": "Hero: split with right photo",
       "category": "Hero Header",
       "desc": "Copy and two CTAs left, full-height photo right, brush texture backdrop."
     },
     {
       "key": "paths",
       "selector": "section.section_home-paths",
-      "name": "Paths — six photo cards",
+      "name": "Paths: six photo cards",
       "category": "Feature",
       "desc": "Centered header and six image cards; descriptions reveal on hover/focus, always visible on touch.",
       "ix": [
@@ -37,21 +37,21 @@
     {
       "key": "topics",
       "selector": "section.section_home-topics",
-      "name": "Topics — copy + link pills",
+      "name": "Topics: copy + link pills",
       "category": "Layout",
       "desc": "Two columns: copy and CTA, twelve outlined link pills."
     },
     {
       "key": "spotlight",
       "selector": "section.section_home-spotlight",
-      "name": "Spotlight — navy image + text",
+      "name": "Spotlight: navy image + text",
       "category": "Layout",
       "desc": "Navy section with image left, copy and gold CTA right."
     },
     {
       "key": "cards",
       "selector": "section.section_home-cards",
-      "name": "Cards — square photo cards",
+      "name": "Cards: square photo cards",
       "category": "Feature",
       "desc": "Header with CTA, six square image cards with overlay titles.",
       "ix": [
@@ -65,21 +65,21 @@
     {
       "key": "interlude",
       "selector": "section.section_home-interlude",
-      "name": "Interlude — centered sand band",
+      "name": "Interlude: centered sand band",
       "category": "CTA",
       "desc": "Centered copy with gold CTA."
     },
     {
       "key": "statement",
       "selector": "section.section_home-statement",
-      "name": "Statement — centered statement",
+      "name": "Statement: centered statement",
       "category": "Layout",
       "desc": "Centered long-form statement with two CTAs."
     },
     {
       "key": "blog",
       "selector": "section.section_home-blog",
-      "name": "Blog — three posts",
+      "name": "Blog: three posts",
       "category": "Blog",
       "desc": "Centered heading, three stretched-link cards, See all button.",
       "ix": [
@@ -93,14 +93,14 @@
     {
       "key": "cta",
       "selector": "section.section_home-cta",
-      "name": "CTA — navy centered",
+      "name": "CTA: navy centered",
       "category": "CTA",
       "desc": "Navy closing section with two buttons."
     },
     {
       "key": "footer",
       "selector": "footer.footer_component",
-      "name": "Footer — brand + two columns",
+      "name": "Footer: brand + two columns",
       "category": "Footer",
       "desc": "Logo, description, social icons, link columns, legal row."
     }

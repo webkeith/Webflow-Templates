@@ -1,4 +1,4 @@
-# Git guide — block library
+# Git guide: block library
 
 How to put the block library under version control, back it up on GitHub, and publish it as a live URL. Commands work in Terminal (macOS/Linux) and Git Bash or PowerShell (Windows).
 

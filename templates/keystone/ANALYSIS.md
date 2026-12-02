@@ -29,7 +29,7 @@ Out of scope (not fetched): loan-type pages, officer profiles, careers, resource
 | Officer directory with location/name filters | Directory | team1 | |
 | Founders / company story | Directory | layout15 | Heading order fixed (H2 → H3) |
 | Footer: 3 columns, newsletter, badges, disclaimer | Both | footer4 | |
-| Cookie consent | Both | — | Reuse Linehaul `consent1` |
+| Cookie consent | Both | None | Reuse Linehaul `consent1` |
 
 ## Interaction report
 **Native Classic interactions (verified on Webflow's IX2 runtime, 7/7):**
