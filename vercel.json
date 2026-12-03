@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
-  "buildCommand": ".venv/bin/python templates/clearance/generate.py && .venv/bin/python templates/altitude/generate.py && .venv/bin/python templates/linehaul/generate.py && .venv/bin/python templates/keystone/generate.py && .venv/bin/python templates/tradewind/generate.py && .venv/bin/python templates/meridian/generate.py && .venv/bin/python templates/vessel/generate.py && .venv/bin/python build.py",
+  "buildCommand": ".venv/bin/python templates/clearance/generate.py && .venv/bin/python templates/altitude/generate.py && .venv/bin/python templates/linehaul/generate.py && .venv/bin/python templates/keystone/generate.py && .venv/bin/python templates/tradewind/generate.py && .venv/bin/python templates/meridian/generate.py && .venv/bin/python templates/vessel/generate.py && .venv/bin/python templates/cantina/generate.py && .venv/bin/python build.py",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "headers": [

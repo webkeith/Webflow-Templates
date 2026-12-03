@@ -13,11 +13,13 @@
     toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 2800);
   }
 
+  var inCopy = false;
   function copy(mime, text) {
     var done = false;
     function h(e) { e.clipboardData.setData(mime, text); e.preventDefault(); done = true; }
     document.addEventListener('copy', h);
-    try { document.execCommand('copy'); } finally { document.removeEventListener('copy', h); }
+    inCopy = true;
+    try { document.execCommand('copy'); } finally { inCopy = false; document.removeEventListener('copy', h); }
     return done;
   }
 
@@ -31,6 +33,13 @@
       .replace(/__LIBIMG:([A-Za-z0-9_-]+)__/g, function (m, k) { return imageUrl(k); })
       .replace(/lib-image:([A-Za-z0-9_-]+)/g, function (m, k) { return imageUrl(k); });
   }
+
+  var MODE_KEY = 'blocklib:modes';
+  var modes = {};
+  try { modes = JSON.parse(localStorage.getItem(MODE_KEY) || '{}') || {}; } catch (e) {}
+  function modeOf(k) { return modes[k] === 'static' && document.getElementById('wfs-' + k) ? 'static' : 'interactive'; }
+  function sourceId(k, mode) { return (mode === 'static' ? 'wfs-' : 'wf-') + k; }
+  function modeLabel(mode) { return mode === 'static' ? 'static version' : 'interactive version'; }
 
   var CALIB_KEY = 'blocklib:ix-calibration';
   var calib = null;
@@ -54,16 +63,21 @@
     var b = e.target.closest('[data-copy], [data-copy-html], [data-copy-text]');
     if (!b) return;
     if (b.dataset.copy) {
-      var raw = document.getElementById(b.dataset.copy).textContent;
+      var card = b.closest('.block[data-block]');
+      var mode = card ? modeOf(card.dataset.block) : 'interactive';
+      var raw = document.getElementById(card ? sourceId(card.dataset.block, mode) : b.dataset.copy).textContent;
       var ok = copy('application/json', adaptForWebflow(withImages(raw)));
+      if (card) { selectBlock(card); setClip(raw, card.dataset.block, card.querySelector('.block_title').textContent, card.dataset.tplName, mode); }
       var r = document.querySelector('[data-result="' + b.dataset.copy + '"]');
       if (r) r.textContent = ok ? 'Copied. Paste in Webflow' : 'Copy blocked';
       if (!ok) return say('Copy blocked. Open this page directly in Chrome or Edge');
       if (raw.indexOf('__LIBIMG:') !== -1 && !Object.keys(urls).length) return say('Copied. Image URLs aren’t set yet, so images point at local files.');
-      return say('Copied. Paste in the Webflow Designer');
+      return say(card ? 'Copied the ' + modeLabel(mode) + '. Paste in the Webflow Designer or on the Page view' : 'Copied. Paste in the Webflow Designer');
     }
     if (b.dataset.copyHtml) {
-      return say(copy('text/plain', withImages(JSON.parse(document.getElementById(b.dataset.copyHtml).textContent))) ? 'HTML copied' : 'Copy blocked');
+      var hc = b.closest('.block[data-block]');
+      var hid = hc && modeOf(hc.dataset.block) === 'static' ? 'htmls-' + hc.dataset.block : b.dataset.copyHtml;
+      return say(copy('text/plain', withImages(JSON.parse(document.getElementById(hid).textContent))) ? 'HTML copied' : 'Copy blocked');
     }
     say(copy('text/plain', b.dataset.copyText) ? 'Prompt copied' : 'Copy blocked');
   });
@@ -220,7 +234,7 @@
   var tplControl = document.querySelector('[data-tpl-control]');
   var blocks = Array.prototype.slice.call(document.querySelectorAll('.block'));
   var empty = document.querySelector('[data-empty]');
-  var TITLES = { images: 'Images', checks: 'Paste checks' };
+  var TITLES = { images: 'Images', checks: 'Paste checks', page: 'Page' };
 
   function render(moveFocus) {
     document.querySelectorAll('[data-view-panel]').forEach(function (p) { p.hidden = p.dataset.viewPanel !== state.view; });
@@ -245,7 +259,7 @@
       observeVisible();
     } else {
       title.textContent = TITLES[state.view];
-      meta.textContent = '';
+      meta.textContent = state.view === 'page' ? page.length + ' block' + (page.length === 1 ? '' : 's') : '';
     }
     if (moveFocus) { title.focus(); window.scrollTo({ top: 0 }); }
   }
@@ -279,6 +293,20 @@
     stage.style.height = Math.ceil(docH * scale) + 'px';
   }
 
+  function previewDoc(frame) {
+    var doc = JSON.parse(document.getElementById(frame.dataset.preview).textContent);
+    var k = frame.dataset.preview.slice(3), still = document.getElementById('htmls-' + k), open = '<div class="page-wrapper">';
+    if (frame.dataset.mode !== 'static' || !still || doc.indexOf(open) === -1) return doc;
+    var html = JSON.parse(still.textContent).replace(/lib-image:([A-Za-z0-9_-]+)/g, function (m, key) { return AVAIL[key] || AVAIL.placeholder; });
+    return doc.slice(0, doc.indexOf(open)) + open + html + '</div></body></html>';
+  }
+  function reloadPreview(stage, mode) {
+    var frame = stage && stage.querySelector('.preview_frame');
+    if (!frame) return;
+    frame.dataset.mode = mode;
+    if (frame.dataset.loaded) frame.srcdoc = previewDoc(frame);
+  }
+
   var ro = new ResizeObserver(function (entries) { entries.forEach(function (en) { layout(en.target); }); });
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
@@ -292,7 +320,7 @@
         layout(stage);
         setTimeout(function () { layout(stage); }, 900);
       });
-      frame.srcdoc = JSON.parse(document.getElementById(frame.dataset.preview).textContent);
+      frame.srcdoc = previewDoc(frame);
       ro.observe(stage);
     });
   }, { rootMargin: '800px 0px' });
@@ -317,6 +345,436 @@
       });
     });
   });
+
+  var PAGE_KEY = 'blocklib:page';
+  var KNOWN_ACTIONS = { STYLE_OPACITY: 1, TRANSFORM_MOVE: 1, TRANSFORM_SCALE: 1, TRANSFORM_ROTATE: 1, STYLE_SIZE: 1 };
+  var ALL_MEDIA = ['main', 'medium', 'small', 'tiny'];
+  var page = [];
+  var clip = null;
+  var selected = null;
+  var pageSel = null;
+  var pageList = document.querySelector('[data-page-list]');
+  var pageEmpty = document.querySelector('[data-page-empty]');
+  var pageReport = document.querySelector('[data-page-report]');
+  var pageCount = document.querySelector('[data-page-count]');
+  var clipStatus = document.querySelector('[data-clip-status]');
+  var pageFile = document.querySelector('[data-page-file]');
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+  }
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : /s$/.test(word) ? 'es' : 's'); }
+
+  function setClip(text, src, name, tpl, mode) {
+    clip = { text: text, src: src || null, name: name || 'Pasted block', tpl: tpl || '', mode: mode || 'interactive', sent: adaptForWebflow(withImages(text)) };
+    clipStatus.textContent = 'On the clipboard: ';
+    clipStatus.appendChild(el('strong', '', clip.name));
+    clipStatus.appendChild(document.createTextNode((clip.tpl ? ', ' + clip.tpl : '') + ', ' + modeLabel(clip.mode)));
+  }
+  function selectBlock(card) {
+    if (selected && selected !== card) { selected.classList.remove('is-selected'); selected.querySelector('.block_selected').hidden = true; }
+    selected = card;
+    if (card) { card.classList.add('is-selected'); card.querySelector('.block_selected').hidden = false; }
+  }
+
+  function renumber(ix, used) {
+    var base, n = ix.events.length * 2 + ix.actionLists.length + 2, clash = true;
+    while (clash) {
+      base = 100000 + Math.floor(Math.random() * 800000);
+      clash = false;
+      for (var i = 0; i <= n; i++) if (used['e-' + (base + i)] || used['a-' + (base + i)]) { clash = true; break; }
+    }
+    var ev = {}, li = {}, k = 0;
+    ix.events.forEach(function (e) { ev[e.id] = 'e-' + (base + (++k)); });
+    function evId(old) { if (!old) return old; if (!ev[old]) ev[old] = 'e-' + (base + (++k)); return ev[old]; }
+    k = 0;
+    ix.actionLists.forEach(function (a) { li[a.id] = 'a-' + (base + (++k)); });
+    k = ix.events.length;
+    ix.actionLists.forEach(function (a) {
+      var old = a.id; a.id = li[old];
+      a.actionItemGroups.forEach(function (g) { g.actionItems.forEach(function (it) { it.id = String(it.id).indexOf(old) === 0 ? a.id + String(it.id).slice(old.length) : a.id + '-n-' + uuid().slice(0, 4); }); });
+      used[a.id] = true;
+    });
+    ix.events.forEach(function (e) {
+      e.id = ev[e.id];
+      var c = e.action.config;
+      c.actionListId = li[c.actionListId];
+      if (c.autoStopEventId) c.autoStopEventId = evId(c.autoStopEventId);
+      used[e.id] = true;
+    });
+    Object.keys(ev).forEach(function (o) { used[ev[o]] = true; });
+  }
+
+  function usedIds(except) {
+    var used = {};
+    page.forEach(function (it) {
+      if (it === except) return;
+      var ix = it.data.payload.ix2;
+      ix.events.forEach(function (e) { used[e.id] = true; if (e.action.config.autoStopEventId) used[e.action.config.autoStopEventId] = true; });
+      ix.actionLists.forEach(function (a) { used[a.id] = true; });
+    });
+    return used;
+  }
+
+  function instantiate(text) {
+    var d = JSON.parse(text);
+    if (!d || d.type !== '@webflow/XscpData' || !d.payload || !Array.isArray(d.payload.nodes)) throw new Error('not block data');
+    var p = d.payload, skipped = [], unverified = 0;
+    p.styles = p.styles || [];
+    var ix = p.ix2 && typeof p.ix2 === 'object' ? p.ix2 : {};
+    ix = p.ix2 = { interactions: ix.interactions || [], events: ix.events || [], actionLists: ix.actionLists || [] };
+    var ids = {}, styleIds = {};
+    p.nodes.forEach(function (n) { ids[n._id] = uuid(); });
+    p.styles.forEach(function (s) { styleIds[s._id] = true; });
+    p.nodes.forEach(function (n) {
+      n._id = ids[n._id];
+      if (n.children) n.children = n.children.filter(function (c) { return ids[c]; }).map(function (c) { return ids[c]; });
+      if (n.classes) n.classes = n.classes.filter(function (c) { return styleIds[c]; });
+    });
+    function nodeId(id) { id = String(id || ''); return ids[id] || ids[id.split('|').pop()] || null; }
+    function hasClasses(list) { return (list || []).every(function (g) { return styleIds[g]; }); }
+    function firstWith(chain) {
+      for (var i = 0; i < p.nodes.length; i++) {
+        var c = p.nodes[i].classes || [];
+        if (chain.length && chain.every(function (g, j) { return c[j] === g; })) return p.nodes[i]._id;
+      }
+      return null;
+    }
+    ix.actionLists = ix.actionLists.filter(function (a) {
+      a.actionItemGroups = (a.actionItemGroups || []).map(function (g) {
+        g.actionItems = (g.actionItems || []).filter(function (it) {
+          var t = it.config && it.config.target;
+          if (!t) { skipped.push('animation step without a target'); return false; }
+          if (t.selectorGuids && !hasClasses(t.selectorGuids)) { skipped.push('animation step whose target class is not in the block'); return false; }
+          if (t.id) { var id = nodeId(t.id); if (!id) { skipped.push('animation step whose target element is not in the block'); return false; } t.id = id; }
+          if (!KNOWN_ACTIONS[it.actionTypeId]) unverified++;
+          return true;
+        });
+        return g;
+      }).filter(function (g) { return g.actionItems.length; });
+      return a.actionItemGroups.length;
+    });
+    var lists = {};
+    ix.actionLists.forEach(function (a) { lists[a.id] = true; });
+    ix.events = ix.events.filter(function (e) {
+      var c = e.action && e.action.config;
+      if (!c || !lists[c.actionListId]) { skipped.push('trigger with no usable animation'); return false; }
+      var t = e.target || (e.targets || [])[0];
+      if (!t) { skipped.push('trigger without a target'); return false; }
+      var id = nodeId(t.id);
+      if (t.appliesTo === 'CLASS') {
+        if (!(t.styleBlockIds || []).length || !hasClasses(t.styleBlockIds)) { skipped.push('trigger whose class is not in the block'); return false; }
+        id = id || firstWith(t.styleBlockIds);
+      }
+      if (!id) { skipped.push('trigger outside the block (page or missing element)'); return false; }
+      t.id = id;
+      e.target = t;
+      e.targets = [JSON.parse(JSON.stringify(t))];
+      if (!Array.isArray(e.mediaQueries) || !e.mediaQueries.length) e.mediaQueries = ALL_MEDIA.slice();
+      return true;
+    });
+    var live = {};
+    ix.events.forEach(function (e) { live[e.action.config.actionListId] = true; });
+    ix.actionLists = ix.actionLists.filter(function (a) { return live[a.id]; });
+    renumber(ix, usedIds());
+    return { data: d, report: { nodes: p.nodes.length, styles: p.styles.length, kept: ix.events.length, skipped: skipped, unverified: unverified } };
+  }
+
+  function styleKeys(styles) {
+    var parent = {}, byId = {}, keys = {};
+    styles.forEach(function (s) { byId[s._id] = s; (s.children || []).forEach(function (c) { parent[c] = s._id; }); });
+    function key(id, depth) { var s = byId[id]; return (parent[id] && depth < 8 ? key(parent[id], depth + 1) + '&' : '') + s.name; }
+    styles.forEach(function (s) { keys[s._id] = key(s._id, 0); });
+    return keys;
+  }
+
+  function mergePage() {
+    var first = page[0].data;
+    var out = { type: first.type, payload: { nodes: [], styles: [], assets: [], ix1: [], ix2: { interactions: [], events: [], actionLists: [] } }, meta: first.meta || {} };
+    var kept = {}, clashes = {}, sigs = {}, assets = {}, dupes = 0;
+    page.forEach(function (it) {
+      var p = JSON.parse(JSON.stringify(it.data.payload));
+      var keys = styleKeys(p.styles), map = {};
+      p.styles.forEach(function (s) {
+        var k = keys[s._id], have = kept[k];
+        if (!have) { kept[k] = s; map[s._id] = s._id; out.payload.styles.push(s); return; }
+        map[s._id] = have._id;
+        if (have.styleLess !== s.styleLess || JSON.stringify(have.variants || {}) !== JSON.stringify(s.variants || {})) clashes[s.name] = true;
+      });
+      p.styles.forEach(function (s) {
+        var target = kept[keys[s._id]];
+        (s.children || []).forEach(function (c) { var m = map[c]; if (m && target.children.indexOf(m) === -1) target.children.push(m); });
+      });
+      p.styles.forEach(function (s) { if (kept[keys[s._id]] === s) s.children = (s.children || []).map(function (c) { return map[c] || c; }).filter(function (c, i, a) { return a.indexOf(c) === i; }); });
+      function mapAll(list) { return (list || []).map(function (g) { return map[g] || g; }); }
+      p.nodes.forEach(function (n) { if (n.classes) n.classes = mapAll(n.classes); out.payload.nodes.push(n); });
+      (p.assets || []).forEach(function (a) { var k = a._id || JSON.stringify(a); if (!assets[k]) { assets[k] = true; out.payload.assets.push(a); } });
+      var listById = {}, drop = {};
+      p.ix2.actionLists.forEach(function (a) {
+        listById[a.id] = a;
+        a.actionItemGroups.forEach(function (g) { g.actionItems.forEach(function (x) { var t = x.config.target; if (t.selectorGuids) t.selectorGuids = mapAll(t.selectorGuids); }); });
+      });
+      p.ix2.events.forEach(function (e) {
+        [e.target].concat(e.targets || []).forEach(function (t) { if (t && t.styleBlockIds) t.styleBlockIds = mapAll(t.styleBlockIds); });
+        if (e.target.appliesTo !== 'CLASS') return;
+        var a = listById[e.action.config.actionListId];
+        var sig = e.eventTypeId + '|' + e.target.styleBlockIds.join(',') + '|' + (e.mediaQueries || []).join(',') + '|' + JSON.stringify(a.actionItemGroups.map(function (g) { return g.actionItems.map(function (x) { return [x.actionTypeId, x.config]; }); }));
+        if (sigs[sig]) { drop[e.id] = true; dupes++; } else sigs[sig] = true;
+      });
+      var live = {};
+      p.ix2.events.forEach(function (e) { if (!drop[e.id]) { live[e.action.config.actionListId] = true; out.payload.ix2.events.push(e); } });
+      p.ix2.actionLists.forEach(function (a) { if (live[a.id]) out.payload.ix2.actionLists.push(a); });
+    });
+    return { data: out, clashes: Object.keys(clashes), dupes: dupes };
+  }
+
+  function note(kind, text) { var el = document.createElement('li'); el.className = 'is-' + kind; el.textContent = text; pageReport.appendChild(el); }
+  function resultText(r) {
+    var t = 'Pasted: ' + plural(r.nodes, 'element') + ', ' + plural(r.styles, 'class') + ', ' + plural(r.kept, 'interaction trigger') + ' kept';
+    if (r.skipped.length) t += '; ' + r.skipped.length + ' skipped (' + r.skipped.filter(function (s, i, a) { return a.indexOf(s) === i; }).join('; ') + ')';
+    if (r.unverified) t += '; ' + plural(r.unverified, 'animation step') + ' of a type this library does not generate, kept as is';
+    return t + '.';
+  }
+
+  function savePage() {
+    try { localStorage.setItem(PAGE_KEY, JSON.stringify(page)); }
+    catch (e) { say('Page is too large to save in this browser. Use Download page to keep it'); }
+  }
+
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; }
+  function action(label, name, uid, disabled) {
+    var b = el('button', 'link-btn', label);
+    b.type = 'button'; b.dataset.pageAct = name; b.dataset.uid = uid; b.disabled = !!disabled;
+    return b;
+  }
+
+  function renderPage() {
+    pageList.textContent = '';
+    page.forEach(function (it, i) {
+      var card = el('article', 'block' + (it.uid === pageSel ? ' is-selected' : ''));
+      card.dataset.uid = it.uid; card.tabIndex = 0;
+      card.setAttribute('aria-label', 'Position ' + (i + 1) + ': ' + it.name);
+      var top = el('div', 'block_top'), info = el('div'), eyebrow = el('p', 'block_eyebrow', 'Position ' + (i + 1) + (it.tpl ? ' · ' + it.tpl : ''));
+      var badge = el('span', 'block_selected', 'Selected'); badge.hidden = it.uid !== pageSel; eyebrow.appendChild(badge);
+      info.appendChild(eyebrow); info.appendChild(el('h2', 'block_title', it.name));
+      info.appendChild(el('p', 'block_result' + (it.report.skipped.length ? ' is-warn' : ''), resultText(it.report)));
+      var acts = el('div', 'block_actions'), more = el('div', 'block_more');
+      more.className = 'block_tools';
+      var canSwitch = it.src && document.getElementById('wfs-' + it.src);
+      var seg = el('div', 'segmented');
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-label', 'Interactions for ' + it.name);
+      if (!canSwitch) seg.title = 'Fixed: this block was pasted from outside the library';
+      [['interactive', 'Interactive'], ['static', 'Static']].forEach(function (m) {
+        var sb = el('button', 'segmented_btn', m[1]);
+        sb.type = 'button'; sb.dataset.pageAct = 'mode'; sb.dataset.uid = it.uid; sb.dataset.mode = m[0];
+        sb.setAttribute('aria-pressed', String(it.mode === m[0]));
+        sb.disabled = !canSwitch;
+        seg.appendChild(sb);
+      });
+      more.appendChild(seg);
+      more.appendChild(el('span', 'block_sep'));
+      more.appendChild(action('Move up', 'up', it.uid, i === 0));
+      more.appendChild(action('Move down', 'down', it.uid, i === page.length - 1));
+      more.appendChild(action('Duplicate', 'dup', it.uid));
+      more.appendChild(action('Copy', 'copy', it.uid));
+      more.appendChild(el('span', 'block_sep'));
+      var rm = action('Remove', 'remove', it.uid);
+      rm.classList.add('is-danger');
+      more.appendChild(rm);
+      acts.appendChild(more); top.appendChild(info); top.appendChild(acts); card.appendChild(top);
+      var prev = el('div', 'preview');
+      if (it.src && document.getElementById('pv-' + it.src)) {
+        var stage = el('div', 'preview_stage'); stage.dataset.vp = 'desktop';
+        var frame = el('iframe', 'preview_frame'); frame.title = it.name + ' preview'; frame.tabIndex = -1; frame.dataset.preview = 'pv-' + it.src; frame.dataset.mode = it.mode;
+        stage.appendChild(frame); prev.appendChild(stage); card.appendChild(prev);
+        io.observe(stage);
+      } else {
+        prev.appendChild(el('p', 'preview_empty', it.src ? 'No visual output.' : 'No preview: this block was pasted from outside the library.'));
+        card.appendChild(prev);
+      }
+      pageList.appendChild(card);
+    });
+    pageEmpty.hidden = page.length > 0;
+    pageCount.textContent = page.length || '';
+    if (state.view === 'page') meta.textContent = plural(page.length, 'block');
+  }
+
+  function indexOf(uid) { for (var i = 0; i < page.length; i++) if (page[i].uid === uid) return i; return -1; }
+
+  function pasteInto(text, src, name, tpl, mode) {
+    var made;
+    try { made = instantiate(text); }
+    catch (e) { say('Nothing to paste: the clipboard does not hold a block'); return false; }
+    var item = { uid: uuid(), src: src || null, name: name || 'Pasted block', tpl: tpl || '', mode: mode || (text.indexOf('"data-interactions"') !== -1 ? 'static' : 'interactive'), data: made.data, report: made.report };
+    var at = indexOf(pageSel);
+    page.splice(at === -1 ? page.length : at + 1, 0, item);
+    pageSel = item.uid;
+    pageReport.textContent = '';
+    savePage(); renderPage();
+    say('Pasted at position ' + (indexOf(item.uid) + 1) + (made.report.skipped.length ? '. ' + plural(made.report.skipped.length, 'interaction part') + ' skipped' : ''));
+    return true;
+  }
+  function pasteClip() {
+    if (!clip) return say('Clipboard is empty. Select a block in the library and copy it first');
+    pasteInto(clip.text, clip.src, clip.name, clip.tpl, clip.mode);
+  }
+  function sourceText(it) { return JSON.stringify(it.data); }
+
+  document.addEventListener('click', function (e) {
+    var add = e.target.closest('[data-add-page]');
+    if (add) {
+      var c = add.closest('.block');
+      selectBlock(c);
+      var am = modeOf(add.dataset.addPage), at = document.getElementById(sourceId(add.dataset.addPage, am)).textContent;
+      setClip(at, add.dataset.addPage, c.querySelector('.block_title').textContent, c.dataset.tplName, am);
+      pageSel = null;
+      if (pasteInto(at, add.dataset.addPage, c.querySelector('.block_title').textContent, c.dataset.tplName, am)) say('Added the ' + modeLabel(am) + ' to the end of the page');
+      return;
+    }
+    var act = e.target.closest('[data-page-act]');
+    if (act) {
+      var i = indexOf(act.dataset.uid), it = page[i], kind = act.dataset.pageAct;
+      if (!it) return;
+      pageSel = it.uid;
+      if (kind === 'copy') {
+        var okc = copy('application/json', adaptForWebflow(withImages(sourceText(it))));
+        setClip(sourceText(it), it.src, it.name, it.tpl, it.mode);
+        renderPage();
+        return say(okc ? 'Copied. Paste here or in the Webflow Designer' : 'Copied inside the app only: the browser blocked the system clipboard');
+      }
+      if (kind === 'dup') return void pasteInto(sourceText(it), it.src, it.name, it.tpl, it.mode);
+      if (kind === 'mode') {
+        var next = act.dataset.mode, made;
+        if (next === it.mode) return;
+        try { made = instantiate(document.getElementById(sourceId(it.src, next)).textContent); } catch (err) { return say('This block has no ' + modeLabel(next)); }
+        it.mode = next; it.data = made.data; it.report = made.report;
+        say('Switched to the ' + modeLabel(next) + '. Content and classes are unchanged');
+      }
+      if (kind === 'remove') { page.splice(i, 1); pageSel = (page[i] || page[i - 1] || {}).uid || null; say('Removed'); }
+      if (kind === 'up' || kind === 'down') { var j = kind === 'up' ? i - 1 : i + 1; page.splice(j, 0, page.splice(i, 1)[0]); say('Moved to position ' + (j + 1)); }
+      pageReport.textContent = '';
+      savePage(); renderPage();
+      var again = pageList.querySelector('[data-uid="' + it.uid + '"][data-page-act="' + kind + '"]' + (kind === 'mode' ? '[data-mode="' + it.mode + '"]' : ''));
+      if (again && !again.disabled) again.focus();
+      return;
+    }
+    if (e.target.closest('[data-page-paste]')) return pasteClip();
+    if (e.target.closest('[data-page-copy]')) {
+      if (!page.length) return say('The page is empty');
+      var m = mergePage(), ok = copy('application/json', adaptForWebflow(withImages(JSON.stringify(m.data)))), p = m.data.payload;
+      pageReport.textContent = '';
+      note(ok ? 'ok' : 'diff', ok ? 'Copied ' + plural(page.length, 'block') + ' as one paste: ' + plural(p.nodes.length, 'element') + ', ' + plural(p.styles.length, 'class') + ', ' + plural(p.ix2.events.length, 'interaction trigger') + '.' : 'The browser blocked the copy. Open this page directly in Chrome or Edge.');
+      if (m.dupes) note('info', plural(m.dupes, 'repeated class interaction') + ' merged, so a class does not animate twice.');
+      if (m.clashes.length) note('diff', 'Classes with the same name but different styles (first one kept): ' + m.clashes.slice(0, 12).join(', ') + (m.clashes.length > 12 ? ' and ' + (m.clashes.length - 12) + ' more' : '') + '. This happens when blocks from different templates share a page.');
+      return say(ok ? 'Page copied. Paste in the Webflow Designer' : 'Copy blocked');
+    }
+    if (e.target.closest('[data-page-download]')) {
+      if (!page.length) return say('The page is empty');
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ type: 'blocklib/page', version: 1, items: page })], { type: 'application/json' }));
+      a.download = 'block-library-page.json';
+      a.click();
+      return;
+    }
+    if (e.target.closest('[data-page-import]')) return pageFile.click();
+    if (e.target.closest('[data-page-clear]')) {
+      if (!page.length) return;
+      page = []; pageSel = null; pageReport.textContent = '';
+      savePage(); renderPage();
+      return say('Page cleared');
+    }
+    var inst = e.target.closest('[data-page-list] .block');
+    if (inst && !e.target.closest('button, a, summary')) { pageSel = inst.dataset.uid; renderPage(); return; }
+    var mb = e.target.closest('[data-mode-control] .segmented_btn');
+    if (mb) return setMode(mb.closest('[data-mode-control]').dataset.modeControl, mb.dataset.mode, true);
+    var card = e.target.closest('.block[data-block]');
+    if (card && !e.target.closest('button, a, summary, input')) selectBlock(card);
+  });
+
+  function setMode(k, mode, announce) {
+    if (mode === 'static') modes[k] = 'static'; else delete modes[k];
+    try { localStorage.setItem(MODE_KEY, JSON.stringify(modes)); } catch (e) {}
+    var card = document.getElementById('c-' + k);
+    if (!card) return;
+    mode = modeOf(k);
+    card.querySelectorAll('[data-mode-control] .segmented_btn').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.mode === mode)); });
+    var note = card.querySelector('[data-mode-note]');
+    if (note) note.textContent = mode === 'static' ? note.dataset.noteOff : note.dataset.noteOn;
+    var link = card.querySelector('[data-json]');
+    if (link) link.setAttribute('href', 'json/' + k + (mode === 'static' ? '-static' : '') + '.json');
+    reloadPreview(card.querySelector('.preview_stage'), mode);
+    if (announce) say(mode === 'static' ? 'Static version: no scripts, interactions or motion' : 'Interactive version');
+  }
+  Object.keys(modes).forEach(function (k) { setMode(k, modes[k], false); });
+
+  document.addEventListener('focusin', function (e) {
+    var card = e.target.closest && e.target.closest('.block[data-block]');
+    if (card && e.target === card) selectBlock(card);
+  });
+
+  function loadItems(items) {
+    var n = 0, bad = 0;
+    items.forEach(function (it) {
+      try {
+        var made = instantiate(JSON.stringify(it.data || it));
+        page.push({ uid: uuid(), src: it.src && document.getElementById('wf-' + it.src) ? it.src : null, name: it.name || 'Imported block', tpl: it.tpl || '', mode: it.mode === 'static' ? 'static' : 'interactive', data: made.data, report: made.report });
+        n++;
+      } catch (e) { bad++; }
+    });
+    return { n: n, bad: bad };
+  }
+  pageFile.addEventListener('change', function () {
+    var f = pageFile.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var res;
+      try {
+        var d = JSON.parse(r.result);
+        res = loadItems(d.type === 'blocklib/page' && Array.isArray(d.items) ? d.items : [d]);
+      } catch (e) { res = { n: 0, bad: 1 }; }
+      pageFile.value = '';
+      savePage(); renderPage();
+      say(res.n ? 'Imported ' + plural(res.n, 'block') + (res.bad ? ', ' + res.bad + ' not readable' : '') : 'That file does not contain blocks');
+    };
+    r.readAsText(f);
+  });
+
+  function editable(t) { return t && t.closest && t.closest('input, textarea, [contenteditable="true"]'); }
+  document.addEventListener('copy', function (e) {
+    if (inCopy || editable(e.target) || String(window.getSelection())) return;
+    var text, src, name, tpl, mode;
+    if (state.view === 'page' && indexOf(pageSel) !== -1) {
+      var it = page[indexOf(pageSel)];
+      text = sourceText(it); src = it.src; name = it.name; tpl = it.tpl; mode = it.mode;
+    } else if (state.view === 'blocks' && selected && !selected.hidden) {
+      mode = modeOf(selected.dataset.block);
+      text = document.getElementById(sourceId(selected.dataset.block, mode)).textContent;
+      src = selected.dataset.block; name = selected.querySelector('.block_title').textContent; tpl = selected.dataset.tplName;
+    } else return;
+    setClip(text, src, name, tpl, mode);
+    e.clipboardData.setData('application/json', clip.sent);
+    e.preventDefault();
+    say('Copied ' + name + ' (' + modeLabel(mode) + '). Paste on the Page view or in the Webflow Designer');
+  });
+  document.addEventListener('paste', function (e) {
+    if (state.view !== 'page' || editable(e.target)) return;
+    e.preventDefault();
+    var sys = e.clipboardData.getData('application/json') || e.clipboardData.getData('text/plain');
+    if (clip && (!sys || sys === clip.sent)) return pasteClip();
+    if (sys) return void pasteInto(sys, null, 'Pasted block', '');
+    pasteClip();
+  });
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(PAGE_KEY) || '[]');
+    if (Array.isArray(saved)) page = saved.filter(function (it) { return it && it.uid && it.data && it.data.payload && it.report; });
+    page.forEach(function (it) { it.mode = it.mode === 'static' ? 'static' : 'interactive'; });
+  } catch (e) {}
+  clipStatus.textContent = 'Nothing copied yet. Select a block in the library and copy it.';
+  renderPage();
 
   render(false);
 })();

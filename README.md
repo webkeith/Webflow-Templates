@@ -15,6 +15,7 @@ A copy-paste section library for Webflow: browse blocks by category or template,
 | Tradewind (`tradewind`), freight forwarding | Global + 7 | New patterns only from two seaairglobal.com pages: video hero, text intro, value marquee, service cards, quote slider, offering cards, terms tabs. Pair with library navbar/footer/stats/blog/FAQ blocks. See `templates/tradewind/ANALYSIS.md`. |
 | Meridian (`meridian`), chambers, associations & events | Global + 7 | New patterns only from three sacaa.cc pages: utility-bar navbar, hero with numbered pills, regions, engage bento, events hero, event cards, footer with link cards. Pair with library feature, CTA, form and FAQ blocks. See `templates/meridian/ANALYSIS.md`. |
 | Vessel (`vessel`), product landing page | Global + 5 | Scroll-driven Three.js product hero (tumbler travels from hero to detail section, colour swatches), stat cards, buy band, shop navbar and footer. See `templates/vessel/NOTES.md`. |
+| Cantina (`cantina`), food, catering & events | Global + 7 | New patterns only from six vatostacosforever.com pages: phone and social navbar with locations dropdown, hero between two tilted photos, intro with round photo strip, photo slider, catering menu price list, photo mosaic with lightbox, dated blog index. Pair with library logo, review, service and footer blocks. See `templates/cantina/ANALYSIS.md`. |
 | Dusk (`dusk`), editorial nonprofit / community | Global + 11 | Cinematic hero, sticky-header path list, link pills, topic cards, statement, spotlight, interlude, blog and CTA. Placeholder copy and library images. |
 | Lantern (`lantern`), warm community homepage | Global + 11 | Split hero, photo path cards, link pills, spotlight, square topic cards, interlude, statement, blog and CTA. Placeholder copy and library images. |
 
@@ -23,6 +24,34 @@ Categories: Navbar, Hero Header, How It Works, Feature, Stats, Layout, Signup Fo
 ## Client-First check
 
 Run `python tools/client_first_audit.py templates/<slug>/index.html templates/<slug>/style.css` to check a template's section structure, class naming, utility stacking and utility CSS.
+
+## Interactions: Interactive or Static
+
+Every block card has an **Interactions** switch next to the preview width buttons.
+
+| | Interactive (default) | Static |
+|---|---|---|
+| Webflow interactions (hover, click, scroll) | Included | Removed |
+| Scripts (navbar, tabs, sliders, lightbox, filters, accordion and marquee helpers) | Included | Removed |
+| CSS animation, transitions, hover motion | As designed | Off |
+| Interactive-only controls (arrows, tab lists, menu button, pause button, +/− icons) | Shown | Removed |
+| Link and button hover colours, focus rings, forms | Kept | Kept |
+
+- The switch changes the preview and everything you copy or download from that card. It is remembered per block in this browser.
+- Both versions use the same classes, so you can change your mind in Webflow by pasting the other version.
+- A static block carries one small style embed scoped to `[data-interactions="off"]`. Delete the embed and the attribute to hand control back to your own styles.
+- Static navbars show top-level links only (no dropdown panels, no mobile drawer). Static tabs and sliders show all panels in a column or a scrollable row. Static FAQs show every answer.
+- To tune a block's static version, add `"static": {"remove": ["class"], "css": ["& .class { ... }"]}` to its entry in `meta.json` (`&` is the block root).
+- To add behaviour to a block, add `"behaviors": [{"type": "marquee", "host": ".x_marquee", "track": ".x_track"}]`. Accordion behaviour is added automatically to any block with a `click` interaction.
+
+## Page view: copy, paste and combine blocks
+
+1. In the library, click a block to select it, then press Ctrl/Cmd + C (or use **Copy to Webflow** or **Add to page**).
+2. Open **Page** in the sidebar and press Ctrl/Cmd + V (or **Paste block**). The block is inserted after the selected instance, or at the end.
+3. Reorder with **Move up / Move down**, or **Duplicate**, **Copy** and **Remove** instances. Each instance shows what was pasted and anything that was skipped.
+4. **Copy page to Webflow** puts all instances on the clipboard as one paste. **Download page** and **Import JSON** move a page between browsers.
+
+Each instance has its own **Interactive / Static** switch, kept through duplicate, copy/paste, reload and download/import. Every paste gets new element ids and new interaction ids, so the same block can be used several times on one page. Classes keep their names, breakpoint styles and combo links. When two blocks define the same class name differently (blocks from different templates), the first definition is kept and the clash is listed. Pasting a block copied from the Webflow Designer is accepted but has no preview, and its behaviour in Webflow has not been verified.
 
 ## Version control
 
@@ -61,7 +90,7 @@ Dusk and Lantern use library images too, plus the `logo-dark` / `logo-light` pla
 
 ## Pasting
 
-1. **Add the fonts.** In Site Settings → Fonts, add the template's fonts: Inter for clearance; Manrope for altitude; Archivo for linehaul; Plus Jakarta Sans for keystone; Outfit for tradewind; Figtree for meridian; Bricolage Grotesque for vessel; Fraunces and Work Sans for csw-redesign.
+1. **Add the fonts.** In Site Settings → Fonts, add the template's fonts: Inter for clearance; Manrope for altitude; Archivo for linehaul; Plus Jakarta Sans for keystone; Outfit for tradewind; Figtree for meridian; Bricolage Grotesque for vessel; Rubik for cantina; Fraunces and Work Sans for csw-redesign.
 2. **Paste Global styles first.** Select Body and paste the template's **Global styles** block, once per project.
 3. **Paste the navbar.** Select `global-styles`, then paste.
 4. **Paste sections.** Select `main-wrapper` and paste the first section, then select each section and paste the next one after it.

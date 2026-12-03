@@ -8,8 +8,8 @@ ROOT = Path(__file__).parent
 DIST = ROOT / 'dist'
 (DIST / 'json').mkdir(parents=True, exist_ok=True)
 
-TEMPLATE_ORDER = ['clearance', 'altitude', 'linehaul', 'keystone', 'tradewind', 'meridian', 'vessel', 'dusk', 'lantern']
-CATEGORY_ORDER = ['Navbar', 'Hero Header', 'How It Works', 'Feature', 'Stats', 'Layout', 'Signup Form', 'Logo List', 'Testimonial', 'Pricing', 'FAQ', 'Blog', 'Contact', 'Events', 'CTA', 'Utility', 'Footer']
+TEMPLATE_ORDER = ['clearance', 'altitude', 'linehaul', 'keystone', 'tradewind', 'meridian', 'vessel', 'cantina', 'dusk', 'lantern']
+CATEGORY_ORDER = ['Navbar', 'Hero Header', 'How It Works', 'Feature', 'Stats', 'Layout', 'Signup Form', 'Logo List', 'Testimonial', 'Gallery', 'Menu', 'Pricing', 'FAQ', 'Blog', 'Contact', 'Events', 'CTA', 'Utility', 'Footer']
 
 import shutil, re as _re
 REGISTRY = json.loads((ROOT / 'images.json').read_text())
@@ -37,11 +37,12 @@ for slug in TEMPLATE_ORDER:
     g = build_global(tpl)
     gid = f'{slug}-global'
     (DIST / 'json' / f'{gid}.json').write_text(json.dumps(g, ensure_ascii=False))
-    blocks.append({'id': gid, 'tpl': tpl, 'name': 'Global styles + page structure', 'category': 'Global', 'desc': f"Paste first, once per project. page-wrapper > global-styles embed (fonts: {tpl.meta.get('font_names', '')}, custom CSS Webflow can't style natively) + main-wrapper.", 'html': None, 'json': g, 'json_plain': None, 'ix_docs': []})
+    blocks.append({'id': gid, 'tpl': tpl, 'name': 'Global styles + page structure', 'category': 'Global', 'desc': f"Paste first, once per project. page-wrapper > global-styles embed (fonts: {tpl.meta.get('font_names', '')}, custom CSS Webflow can't style natively) + main-wrapper.", 'html': None, 'json': g, 'html_static': None, 'json_static': None, 'ix_docs': []})
     for meta in tpl.meta['blocks']:
         r = build_block(tpl, meta)
         bid = f"{slug}-{meta['key']}"
         (DIST / 'json' / f'{bid}.json').write_text(json.dumps(r['json'], ensure_ascii=False))
+        (DIST / 'json' / f'{bid}-static.json').write_text(json.dumps(r['json_static'], ensure_ascii=False))
         blocks.append({'id': bid, 'tpl': tpl, **meta, **r})
 
 def js_safe(obj):
@@ -114,15 +115,21 @@ UI = ROOT / 'ui'
 LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14z"/><path d="M5 19l8-8"/></svg>'
 COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'
 
+def mode_note(b):
+    parts = []
+    if b['ix_docs']:
+        parts.append('Webflow interactions')
+    if '<script' in (b['html'] or '') or b.get('nav'):
+        parts.append('a script')
+    return 'Includes ' + ' and '.join(parts) if parts else 'Includes hover transitions'
+
 def block_markup(b):
     k, p = b['id'], b['json']['payload']
     classes = sorted({s['name'] for s in p['styles'] if not s['comb']})
     more = []
-    if b['json_plain']:
-        more.append(f'<button type="button" class="link-btn" data-copy="wfp-{k}">Copy without interactions</button>')
     if b['html']:
         more.append(f'<button type="button" class="link-btn" data-copy-html="html-{k}">Copy HTML</button>')
-    more.append(f'<a class="link-btn" href="json/{k}.json" download>Download JSON</a>')
+    more.append(f'<a class="link-btn" href="json/{k}.json" data-json="{k}" download>Download JSON</a>')
     ix = ''
     if b['ix_docs']:
         rows = ''.join(f'<li><strong>{H.escape(n)}</strong>: {H.escape(t)}. {H.escape(d)}</li>' for n, t, d in b['ix_docs'])
@@ -134,7 +141,10 @@ def block_markup(b):
         preview = '<div class="preview"><p class="preview_empty">No visual output. Adds <code>page-wrapper</code> &gt; <code>global-styles</code> (embed) + <code>main-wrapper</code>.</p></div>'
     else:
         preview = f'''<div class="preview">
-          <div class="preview_bar"><div class="segmented" role="group" aria-label="Preview width" data-vp-control>
+          <div class="preview_bar"><div class="mode"><span class="mode_label" id="m-{k}">Interactions</span><div class="segmented" role="group" aria-labelledby="m-{k}" data-mode-control="{k}">
+            <button type="button" class="segmented_btn" data-mode="interactive" aria-pressed="true">Interactive</button>
+            <button type="button" class="segmented_btn" data-mode="static" aria-pressed="false">Static</button>
+          </div><span class="mode_note" data-mode-note data-note-on="{H.escape(mode_note(b))}" data-note-off="No scripts, interactions or motion">{H.escape(mode_note(b))}</span></div><div class="segmented" role="group" aria-label="Preview width" data-vp-control>
             <button type="button" class="segmented_btn" data-vp="desktop" aria-pressed="true">Desktop</button>
             <button type="button" class="segmented_btn" data-vp="tablet" aria-pressed="false">Tablet</button>
             <button type="button" class="segmented_btn" data-vp="mobile" aria-pressed="false">Mobile</button>
@@ -144,16 +154,16 @@ def block_markup(b):
     n_ix = len(p['ix2']['events'])
     stats = f'{len(p["nodes"])} elements · {len(classes)} classes' + (f' · {n_ix} interaction triggers' if n_ix else '')
     return f'''
-      <article class="block" id="c-{k}" data-cat="{H.escape(b['category'])}" data-tpl-slug="{b['tpl'].meta['slug']}" aria-labelledby="t-{k}">
+      <article class="block" id="c-{k}" data-block="{k}" data-tpl-name="{H.escape(b['tpl'].meta['name'])}" data-cat="{H.escape(b['category'])}" data-tpl-slug="{b['tpl'].meta['slug']}" aria-labelledby="t-{k}" tabindex="0">
         <div class="block_top">
           <div>
-            <p class="block_eyebrow">{H.escape(b['category'])} · {H.escape(b['tpl'].meta['name'])}</p>
+            <p class="block_eyebrow">{H.escape(b['category'])} · {H.escape(b['tpl'].meta['name'])}<span class="block_selected" hidden>Selected</span></p>
             <h2 class="block_title" id="t-{k}">{H.escape(b['name'])}</h2>
             <p class="block_desc">{H.escape(b.get('desc', ''))}</p>
           </div>
           <div class="block_actions">
             <button type="button" class="btn" data-copy="wf-{k}">{COPY_ICON}Copy to Webflow</button>
-            <div class="block_more">{''.join(more)}</div>
+            <div class="block_more">{f'<button type="button" class="link-btn" data-add-page="{k}">Add to page</button>' if b['html'] else ''}{''.join(more)}</div>
           </div>
         </div>
         {preview}
@@ -170,8 +180,9 @@ for b in blocks:
     if b['html'] is not None:
         scripts.append(f'<script type="application/json" id="pv-{k}">{js_safe(preview_doc(b))}</script>')
         scripts.append(f'<script type="application/json" id="html-{k}">{js_safe(b["html"])}</script>')
-    if b['json_plain']:
-        scripts.append(f'<script type="application/json" id="wfp-{k}">{js_safe(b["json_plain"])}</script>')
+    if b['json_static']:
+        scripts.append(f'<script type="application/json" id="wfs-{k}">{js_safe(b["json_static"])}</script>')
+        scripts.append(f'<script type="application/json" id="htmls-{k}">{js_safe(b["html_static"])}</script>')
 for k, _, d in TESTS:
     scripts.append(f'<script type="application/json" id="wft-{k}">{js_safe(d)}</script>')
     (DIST / 'json' / f'paste-test-{k}.json').write_text(json.dumps(d))
@@ -208,6 +219,7 @@ def side_item(label, count, view, cat=''):
 
 side_blocks = side_item('All blocks', len(blocks), 'blocks') + ''.join(side_item(c, sum(1 for b in blocks if b['category'] == c), 'blocks', c) for c in cats_present)
 side_tools = (f'<li><button type="button" class="side_item" data-view="images">Images<span class="side_count" data-img-count></span></button></li>'
+              + f'<li><button type="button" class="side_item" data-view="page">Page<span class="side_count" data-page-count></span></button></li>'
               + side_item('Paste checks', None, 'checks'))
 tpl_buttons = '<button type="button" class="segmented_btn" data-tpl="" aria-pressed="true">All templates</button>' + ''.join(
     f'<button type="button" class="segmented_btn" data-tpl="{t.meta["slug"]}" aria-pressed="false">{H.escape(t.meta["name"])}</button>' for t in templates)

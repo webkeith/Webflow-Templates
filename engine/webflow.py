@@ -1,4 +1,4 @@
-import json, re, uuid
+import copy, json, re, uuid
 from pathlib import Path
 import tinycss2
 from bs4 import BeautifulSoup, NavigableString, Tag
@@ -282,6 +282,8 @@ class Template:
     def global_embed(self):
         out = [f"@import url('{self.meta['fonts']}');"] if self.meta.get('fonts') else []
         out += self.embed['raw']
+        if any(b.get('nav') for b in self.meta.get('blocks', [])):
+            out.append('[class*="navbar"][class*="link"].w--current, [class*="navbar"][class*="link"][aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }')
         out += self.embed['main']
         for b, mw in (('medium', 991), ('small', 767), ('tiny', 479)):
             if self.embed[b]:
@@ -715,20 +717,159 @@ def validate_ix(payload):
     return errors
 
 
+BEHAVIORS = Path(__file__).parent / 'behaviors'
+STATIC_SCOPE = '[data-interactions="off"]'
+STATIC_ATTRS = ('aria-expanded', 'aria-controls', 'aria-selected', 'aria-haspopup', 'aria-modal', 'aria-pressed')
+STATIC_ROLES = ('tab', 'tablist', 'tabpanel', 'dialog', 'button')
+MOTION_PROPS = ('transform', 'opacity', 'animation-play-state', 'filter')
+
+
+def behavior_embed(tpl, name, cfg):
+    """A script embed (child of the block root) from engine/behaviors/<name>.js with its config baked in."""
+    wrap = tpl.soup.new_tag('div')
+    wrap['data-wf-embed'] = ''
+    script = tpl.soup.new_tag('script')
+    script.string = (BEHAVIORS / f'{name}.js').read_text().strip().replace('__CFG__', json.dumps(cfg))
+    wrap.append(script)
+    return wrap
+
+
+def block_behaviors(block):
+    """Behaviours the interactive version carries: accordions derived from click interactions, plus meta 'behaviors'."""
+    out = []
+    for spec in block.get('ix', []):
+        if spec['type'] != 'click':
+            continue
+        panel = next((s['target'] for s in spec['first'] if s['type'] == 'size'), None)
+        if not panel:
+            continue
+        step = lambda s: {'type': s['type'], 'target': s['target'], 'value': s['value']}
+        out.append(('accordion', {'item': spec['trigger'], 'panel': panel, 'open': [step(s) for s in spec['first']],
+                                  'closed': [step(s) for s in spec.get('initial') or spec['second']]}))
+    for b in block.get('behaviors', []):
+        out.append((b['type'], {k: v for k, v in b.items() if k != 'type'}))
+    return out
+
+
+def css_rules(tpl):
+    """(selector, {prop: value}) for every top-level and media rule in the template CSS, cached."""
+    if not hasattr(tpl, '_flat_rules'):
+        rules = []
+        def take(rule):
+            decls = {d.lower_name: tinycss2.serialize(d.value).strip() for d in tinycss2.parse_declaration_list(rule.content, skip_whitespace=True, skip_comments=True) if d.type == 'declaration'}
+            for sel in split_commas(tinycss2.serialize(rule.prelude).strip()):
+                rules.append((sel.strip(), decls))
+        for rule in tinycss2.parse_stylesheet(tpl.css_text, skip_whitespace=True, skip_comments=True):
+            if rule.type == 'qualified-rule':
+                take(rule)
+            elif rule.type == 'at-rule' and rule.lower_at_keyword == 'media':
+                for inner in tinycss2.parse_rule_list(rule.content, skip_whitespace=True, skip_comments=True):
+                    if inner.type == 'qualified-rule':
+                        take(inner)
+        tpl._flat_rules = rules
+    return tpl._flat_rules
+
+
+def static_css(tpl, block, el, extra):
+    """Scoped CSS a static block carries: no animation or transition, hover motion pinned to the resting value."""
+    S = STATIC_SCOPE
+    out = [f'{S}, {S} *, {S} *::before, {S} *::after {{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }}']
+    classes = {c for e in [el] + el.find_all(True) for c in e.get('class', [])}
+    rules = css_rules(tpl)
+    base = {}
+    for sel, decls in rules:
+        if re.fullmatch(r'\.[\w-]+(\.[\w-]+)*', sel):
+            base.setdefault(sel, {}).update(decls)
+    seen = set()
+    for sel, decls in rules:
+        if ':hover' not in sel or not any(p in decls for p in MOTION_PROPS):
+            continue
+        used = re.findall(r'\.([\w-]+)', sel)
+        if not used or not all(c in classes or c == 'w-mod-ix' for c in used):
+            continue
+        plain = re.sub(r'^html:not\(\.w-mod-ix\)\s+', '', sel)
+        target = re.sub(r':hover', '', plain.split()[-1])
+        rest = base.get(target, {})
+        fix = '; '.join(f"{p}: {rest.get(p, {'transform': 'none', 'opacity': '1', 'animation-play-state': 'running', 'filter': 'none'}[p])} !important" for p in MOTION_PROPS if p in decls)
+        rule = f'{S} {plain} {{ {fix}; }}'
+        if rule not in seen:
+            seen.add(rule)
+            out.append(rule)
+    out += [r.replace('&', S) for r in extra]
+    return '<style>' + ' '.join(out) + '</style>'
+
+
+def make_static(tpl, block, el):
+    """Static version of a block: same classes and content, no scripts, no interactive-only controls or widget ARIA."""
+    cfg = block.get('static', {})
+    extra = list(cfg.get('css', []))
+    remove = set(cfg.get('remove', []))
+    for spec in block.get('ix', []):
+        if spec['type'] == 'click':
+            panels = {s['target'] for s in spec['first'] if s['type'] == 'size'}
+            remove |= {s['target'] for s in spec['first'] if s['target'] not in panels}
+    if block.get('nav'):
+        for t in el.find_all(attrs={'aria-controls': True}):
+            controlled = el.find(id=t['aria-controls'])
+            if controlled is None:
+                continue
+            if 'menu' in (t.get('aria-label', '') + ' ' + ' '.join(t.get('class', []))).lower():
+                menu = controlled.get('class', [None])[0]
+                t.decompose()
+                if menu:
+                    extra.append(f'@media screen and (max-width: 991px) {{ & .{menu} {{ position: static !important; display: block !important; flex-basis: 100%; max-height: none !important; padding: 0 0 1rem !important; border: 0 !important; box-shadow: none !important; }} & *:has(> .{menu}) {{ flex-wrap: wrap; }} }}')
+            else:
+                controlled.decompose()
+                for svg in t.find_all('svg'):
+                    (svg.parent if svg.parent.name == 'span' and svg.parent is not t else svg).decompose()
+    for bh in block.get('behaviors', []):
+        if bh['type'] != 'marquee':
+            continue
+        for host in el.select(bh['host']):
+            for dup in host.find_all(attrs={'aria-hidden': 'true'}):
+                if not getattr(dup, 'decomposed', False) and any(sib is not dup and sib.get('class') == dup.get('class') and sib.get('aria-hidden') != 'true' for sib in dup.parent.find_all(True, recursive=False)):
+                    dup.decompose()
+        extra.append(f"& {bh['host']} {{ -webkit-mask-image: none !important; mask-image: none !important; }} & {bh['track']} {{ flex: 1 1 auto !important; flex-wrap: wrap !important; justify-content: center; width: auto !important; padding-right: 0 !important; }}")
+    for e in el.find_all(True):
+        if getattr(e, 'decomposed', False):
+            continue
+        if e.get('role') in ('dialog', 'tablist') or any(e.has_attr(a) for a in ('data-scroll', 'data-switch', 'data-lightbox')) or remove & set(e.get('class', [])):
+            e.decompose()
+    for e in [el] + el.find_all(True):
+        for a in STATIC_ATTRS:
+            if e.has_attr(a):
+                del e[a]
+        if e.get('role') in STATIC_ROLES:
+            del e['role']
+    for s in el.find_all('script'):
+        s.decompose()
+    for e in el.find_all(attrs={'data-wf-embed': True}):
+        if not e.find(True) and not e.get_text(strip=True):
+            e.decompose()
+    el['data-interactions'] = 'off'
+    wrap = tpl.soup.new_tag('div')
+    wrap['data-wf-embed'] = ''
+    wrap.append(BeautifulSoup(static_css(tpl, block, el, extra), 'html.parser'))
+    el.append(wrap)
+    return el
+
+
 def build_block(tpl, block):
-    el = tpl.soup.select_one(block['selector'])
-    if el is None:
+    src = tpl.soup.select_one(block['selector'])
+    if src is None:
         raise ValueError(f"{tpl.meta['slug']}: selector not found {block['selector']}")
+    el = copy.copy(src)
+    for name, cfg in block_behaviors(block):
+        el.append(behavior_embed(tpl, name, cfg))
     html = str(el)
     b = Builder(tpl)
     rid = b.conv(el)
     if block.get('nav') and tpl.nav_script:
         sid = b.embed(tpl.nav_script, [])
         next(n for n in b.nodes if n['_id'] == rid)['children'].append(sid)
-    plain = b.payload([rid])
+    data = b.payload([rid])
     ix_docs, unsupported = [], []
     specs = block.get('ix', [])
-    with_ix = None
     if specs:
         x = IX(b, f"{tpl.meta['slug']}-{block['key']}")
         for i, spec in enumerate(specs):
@@ -739,12 +880,14 @@ def build_block(tpl, block):
             except ValueError as err:
                 unsupported.append(str(err))
         if x.events:
-            with_ix = json.loads(json.dumps(plain))
-            with_ix['payload']['ix2'] = x.data()
-            errs = validate_ix(with_ix['payload'])
+            data['payload']['ix2'] = x.data()
+            errs = validate_ix(data['payload'])
             if errs:
                 raise ValueError(f"{tpl.meta['slug']}-{block['key']} ix2 invalid: {errs[:5]}")
-    return {'html': html, 'json': with_ix or plain, 'json_plain': plain if with_ix else None, 'ix_docs': ix_docs, 'ix_unsupported': unsupported}
+    still = make_static(tpl, block, copy.copy(src))
+    sb = Builder(tpl)
+    static = sb.payload([sb.conv(still)])
+    return {'html': html, 'json': data, 'html_static': str(still), 'json_static': static, 'ix_docs': ix_docs, 'ix_unsupported': unsupported}
 
 
 def build_global(tpl):

@@ -61,6 +61,36 @@
         <ul class="img_list">{{IMAGES}}</ul>
       </section>
 
+      <section data-view-panel="page" hidden aria-labelledby="view-title">
+        <div class="intro">
+          <p>Build a page from blocks, then copy it to Webflow as one paste.</p>
+          <details>
+            <summary>How it works</summary>
+            <ol>
+              <li>In the library, select a block and press Ctrl/Cmd + C, or use <strong>Add to page</strong>.</li>
+              <li>Here, press Ctrl/Cmd + V. The block lands after the selected one, or at the end.</li>
+              <li>Reorder, duplicate or switch each block between interactive and static.</li>
+              <li><strong>Copy page to Webflow</strong> and paste in the Designer.</li>
+            </ol>
+            <p>Every paste gets new element and interaction ids, so a block can be used more than once. Classes, breakpoint styles and interactions are kept.</p>
+          </details>
+        </div>
+        <div class="pagebar">
+          <p class="clip" data-clip-status aria-live="polite"></p>
+          <div class="pagebar_actions">
+            <button type="button" class="btn" data-page-paste>Paste block</button>
+            <button type="button" class="btn is-quiet" data-page-copy>Copy page to Webflow</button>
+            <button type="button" class="link-btn" data-page-download>Download page</button>
+            <button type="button" class="link-btn" data-page-import>Import JSON</button>
+            <button type="button" class="link-btn" data-page-clear>Clear page</button>
+            <input type="file" accept="application/json,.json" data-page-file hidden>
+          </div>
+        </div>
+        <ul class="calib" data-page-report aria-live="polite"></ul>
+        <div data-page-list></div>
+        <p class="empty" data-page-empty>No blocks yet. Copy a block in the library, then press Ctrl/Cmd + V here.</p>
+      </section>
+
       <section class="panel" data-view-panel="checks" hidden aria-labelledby="view-title">
         <div class="step">
           <h2 class="step_title">1. Check the clipboard</h2>

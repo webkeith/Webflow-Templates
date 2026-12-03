@@ -24,7 +24,14 @@
       "selector": "section.section_feature14",
       "name": "Feature: value marquee",
       "category": "Feature",
-      "desc": "Full-width scrolling strip of icon + short label value points; pauses on hover and stops for reduced motion."
+      "desc": "Full-width scrolling strip of icon + short label value points; pauses on hover and stops for reduced motion.",
+      "behaviors": [
+        {
+          "type": "marquee",
+          "host": ".feature14_component",
+          "track": ".feature14_track"
+        }
+      ]
     },
     {
       "key": "feature15",
@@ -122,7 +129,12 @@
       "selector": "section.section_layout17",
       "name": "Layout: terms & definitions tabs",
       "category": "Layout",
-      "desc": "Vertical term list beside a definition panel with paragraphs and a bulleted list; tabs scroll horizontally on tablet. Accessible tabs script; every definition shows if it is missing."
+      "desc": "Vertical term list beside a definition panel with paragraphs and a bulleted list; tabs scroll horizontally on tablet. Accessible tabs script; every definition shows if it is missing.",
+      "static": {
+        "css": [
+          "& .layout17_component { grid-template-columns: 1fr !important; }"
+        ]
+      }
     }
   ]
 }

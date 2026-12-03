@@ -116,7 +116,14 @@
       "selector": "section.section_logo1",
       "name": "Logo: infinite marquee",
       "category": "Logo List",
-      "desc": "Heading + continuously scrolling logo row. Pauses on hover, stops for reduced motion."
+      "desc": "Heading + continuously scrolling logo row. Pauses on hover, stops for reduced motion.",
+      "behaviors": [
+        {
+          "type": "marquee",
+          "host": ".logo1_marquee",
+          "track": ".logo1_track"
+        }
+      ]
     },
     {
       "key": "feature3",
@@ -678,7 +685,12 @@
       "selector": "section.section_table1",
       "name": "Layout: filterable, sortable data table",
       "category": "Layout",
-      "desc": "Filter and sort selects, live result count, table that stacks into cards on mobile (script included)."
+      "desc": "Filter and sort selects, live result count, table that stacks into cards on mobile (script included).",
+      "static": {
+        "css": [
+          "& .table1_component label, & .table1_component select { display: none !important; }"
+        ]
+      }
     },
     {
       "key": "compare1",
@@ -692,7 +704,12 @@
       "selector": "section.section_directory1",
       "name": "Layout: location map + searchable directory",
       "category": "Layout",
-      "desc": "Tile map of locations, live search with count, and A–Z grouped link lists (script included)."
+      "desc": "Tile map of locations, live search with count, and A–Z grouped link lists (script included).",
+      "static": {
+        "remove": [
+          "directory1_search"
+        ]
+      }
     },
     {
       "key": "footer1",

@@ -177,7 +177,12 @@
           "trigger": "team1_card",
           "image": "team1_image"
         }
-      ]
+      ],
+      "static": {
+        "remove": [
+          "team1_filter-wrapper"
+        ]
+      }
     },
     {
       "key": "layout15",

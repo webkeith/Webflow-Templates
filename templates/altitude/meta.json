@@ -11,14 +11,33 @@
       "name": "Navbar: announcement ticker, phone block, call button",
       "category": "Navbar",
       "desc": "Scrolling announcement bar, logo, three dropdowns, four links, 24/7 phone block and call button; mobile drawer plus a sticky two-button call bar under 768px.",
-      "nav": true
+      "nav": true,
+      "behaviors": [
+        {
+          "type": "marquee",
+          "host": ".navbar2_announcement",
+          "track": ".navbar2_ticker"
+        }
+      ],
+      "static": {
+        "css": [
+          "& .navbar2_ticker-text { white-space: normal; text-align: center; }"
+        ]
+      }
     },
     {
       "key": "header5",
       "selector": "section.section_header5",
       "name": "Header: phone-first hero, collage + review marquee",
       "category": "Hero Header",
-      "desc": "H1, intro, large call button, 24/7 phone block and 'request a call back' link; three-image collage; rating summary with a scrolling review strip."
+      "desc": "H1, intro, large call button, 24/7 phone block and 'request a call back' link; three-image collage; rating summary with a scrolling review strip.",
+      "behaviors": [
+        {
+          "type": "marquee",
+          "host": ".marquee",
+          "track": ".marquee_track"
+        }
+      ]
     },
     {
       "key": "header6",
@@ -213,14 +232,26 @@
       "selector": "section.section_testimonial3",
       "name": "Testimonial: review marquee + rating",
       "category": "Testimonial",
-      "desc": "Header with rating summary, full-width scrolling review cards (pause on hover, static for reduced motion), stories link and call button."
+      "desc": "Header with rating summary, full-width scrolling review cards (pause on hover, static for reduced motion), stories link and call button.",
+      "behaviors": [
+        {
+          "type": "marquee",
+          "host": ".marquee",
+          "track": ".marquee_track"
+        }
+      ]
     },
     {
       "key": "layout6",
       "selector": "section.section_layout6",
       "name": "Layout: tabs with image panes",
       "category": "Layout",
-      "desc": "Vertical tab list (horizontal scroll on tablet) and panes with heading, copy, checklist, two buttons and photo. Accessible tabs script included; all panes show if it is missing."
+      "desc": "Vertical tab list (horizontal scroll on tablet) and panes with heading, copy, checklist, two buttons and photo. Accessible tabs script included; all panes show if it is missing.",
+      "static": {
+        "css": [
+          "& .layout6_component { grid-template-columns: 1fr !important; }"
+        ]
+      }
     },
     {
       "key": "faq4",
@@ -381,7 +412,12 @@
       "selector": "section.section_contact6",
       "name": "Contact: request-a-call popup",
       "category": "Contact",
-      "desc": "Paste once per site. Any element with the data-callback-open attribute opens it; Escape, the close button and the backdrop close it; focus is trapped. Shows inline if the script is missing."
+      "desc": "Paste once per site. Any element with the data-callback-open attribute opens it; Escape, the close button and the backdrop close it; focus is trapped. Shows inline if the script is missing.",
+      "static": {
+        "remove": [
+          "contact6_close"
+        ]
+      }
     },
     {
       "key": "footer2",

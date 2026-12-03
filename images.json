@@ -255,5 +255,65 @@
     "prompt": "Replace with a transparent-background product render of your tumbler.",
     "figma": "",
     "status": "ready"
+  },
+  "taco-platter": {
+    "file": "taco-platter.jpg",
+    "ratio": "3:4",
+    "size": "1152×1536",
+    "use": "Hero and menu photos",
+    "alt": "Platter of freshly made tacos",
+    "prompt": "Overhead three-quarter view of a wooden platter of street-style tacos with cilantro, onion and lime wedges on a rustic table. Editorial food photograph, warm natural light, terracotta, marigold and charcoal tones, 50mm lens, shallow depth of field. No text, no logos, no branded packaging, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "catering-spread": {
+    "file": "catering-spread.jpg",
+    "ratio": "3:4",
+    "size": "1152×1536",
+    "use": "Hero and gallery photos",
+    "alt": "Catering table set up for an event",
+    "prompt": "A catering buffet table at an outdoor event with warming trays, tortillas, toppings and stacked plates, guests blurred in the background. Editorial food photograph, warm natural light, terracotta, marigold and charcoal tones, 50mm lens, shallow depth of field. No text, no logos, no branded packaging, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "grill-cook": {
+    "file": "grill-cook.jpg",
+    "ratio": "4:3",
+    "size": "1536×1152",
+    "use": "Gallery and service photos",
+    "alt": "Cook grilling meat on a flat-top grill",
+    "prompt": "A cook in an apron turning marinated meat on a flat-top grill at an outdoor catering station, light smoke rising. Editorial food photograph, warm natural light, terracotta, marigold and charcoal tones, 50mm lens, shallow depth of field. No text, no logos, no branded packaging, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "event-guests": {
+    "file": "event-guests.jpg",
+    "ratio": "4:3",
+    "size": "1536×1152",
+    "use": "Gallery and service photos",
+    "alt": "Guests enjoying food at an outdoor party",
+    "prompt": "Guests laughing and holding plates of food at a backyard evening party with string lights overhead. Editorial food photograph, warm natural light, terracotta, marigold and charcoal tones, 50mm lens, shallow depth of field. No text, no logos, no branded packaging, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "salsa-bar": {
+    "file": "salsa-bar.jpg",
+    "ratio": "4:3",
+    "size": "1536×1152",
+    "use": "Menu and gallery photos",
+    "alt": "Bowls of salsas and toppings",
+    "prompt": "A row of bowls with red and green salsas, chopped onion, cilantro, radishes and lime wedges on a serving counter. Editorial food photograph, warm natural light, terracotta, marigold and charcoal tones, 50mm lens, shallow depth of field. No text, no logos, no branded packaging, no watermark.",
+    "figma": "",
+    "status": "pending"
+  },
+  "celebration-table": {
+    "file": "celebration-table.jpg",
+    "ratio": "4:3",
+    "size": "1536×1152",
+    "use": "Gallery and service photos",
+    "alt": "Decorated table at a celebration",
+    "prompt": "A long decorated table at a celebration with flowers, candles and shared plates of food, golden hour light. Editorial food photograph, warm natural light, terracotta, marigold and charcoal tones, 50mm lens, shallow depth of field. No text, no logos, no branded packaging, no watermark.",
+    "figma": "",
+    "status": "pending"
   }
 }
