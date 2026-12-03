@@ -25,6 +25,30 @@ Categories: Navbar, Hero Header, How It Works, Feature, Stats, Layout, Signup Fo
 
 Run `python tools/client_first_audit.py templates/<slug>/index.html templates/<slug>/style.css` to check a template's section structure, class naming, utility stacking and utility CSS.
 
+## Full pages and blocks
+
+The sidebar's **Library** group has two ways in:
+
+- **Full pages**: one card per template. **Copy full page** puts every section of that template on the clipboard in page order as one paste. Paste the template's Global styles first (**Copy Global styles** on the same card). The Interactive / Static switch applies to the whole page. **Edit in Page view** loads the sections into the Page view so you can reorder, remove or mix them before copying. Templates labelled "Section set" contain only new section patterns and have no navbar or footer of their own.
+- **All blocks**: every section on its own, filtered by category or template, as before.
+
+A full page is made of the same blocks, so there is nothing extra to maintain: add a block to a template's `meta.json` and it appears in both places.
+
+## Images
+
+Every image slot uses one of the shared placeholders in `images/`, assigned by `engine/images.py` when a template loads:
+
+| Slot | Image |
+|---|---|
+| Blog blocks | `blog-1.png` to `blog-6.png`, in turn |
+| Full-bleed background under an overlay | `dark-background.png` |
+| Other full-bleed backgrounds | `light-background.png` |
+| Avatars | `featured-image-3.png` |
+| Every other photo | `featured-image-1.png` to `featured-image-3.png`, in turn |
+| Logos, 3D fallback | unchanged (`logo-dark`, `logo-light`, `tumbler-placeholder`) |
+
+To change the rules, edit `engine/images.py`. To swap a picture, replace the file in `images/` and keep its name. Upload the files to Webflow Assets and paste each URL in the **Images** view so copied blocks point at your hosted copies.
+
 ## Interactions: Interactive or Static
 
 Every block card has an **Interactions** switch next to the preview width buttons.

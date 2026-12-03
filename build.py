@@ -213,11 +213,66 @@ def image_row(key, img):
           </div>
         </li>'''
 
+def full_doc(tpl, items):
+    sprite = tpl.soup.find('svg')
+    fonts = tpl.meta.get('fonts', '')
+    body = (str(sprite) if sprite else '') + '<div class="page-wrapper">' + ''.join(resolve_local(b['html']) for b in items) + '</div>'
+    if any(b.get('nav') for b in items):
+        body += tpl.nav_script
+    return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            + (f'<link rel="stylesheet" href="{fonts}">' if fonts else '')
+            + f'<style>{tpl.css_text}</style><base target="_blank"></head><body>{body}</body></html>')
+
+
+def page_markup(tpl):
+    slug, name = tpl.meta['slug'], tpl.meta['name']
+    items = [b for b in blocks if b['tpl'] is tpl and b['html']]
+    has_nav = any(b.get('nav') for b in items)
+    has_footer = any(b['category'] == 'Footer' for b in items)
+    kind = 'Complete page' if has_nav and has_footer else 'Section set'
+    missing = [] if has_nav else ['navbar']
+    missing += [] if has_footer else ['footer']
+    note = '' if not missing else f' No {" or ".join(missing)} of its own: add one from another template.'
+    sections = ''.join(f'<li><button type="button" class="link-btn" data-goto="{b["id"]}">{H.escape(b["name"])}</button></li>' for b in items)
+    scripts.append(f'<script type="application/json" id="pvt-{slug}">{js_safe(full_doc(tpl, items))}</script>')
+    scripts.append(f'<script type="application/json" id="tplp-{slug}">{js_safe([b["id"] for b in items])}</script>')
+    return f'''
+      <article class="block" id="p-{slug}" data-page-tpl="{slug}" data-tpl-name="{H.escape(name)}" aria-labelledby="pt-{slug}">
+        <div class="block_top">
+          <div>
+            <p class="block_eyebrow">{kind} · {len(items)} sections</p>
+            <h2 class="block_title" id="pt-{slug}">{H.escape(name)}</h2>
+            <p class="block_desc">Every {H.escape(name)} section in page order, as one paste.{note} Fonts: {H.escape(tpl.meta.get('font_names', ''))}.</p>
+          </div>
+          <div class="block_actions">
+            <button type="button" class="btn" data-copy-full="{slug}">{COPY_ICON}Copy full page</button>
+            <div class="block_more"><button type="button" class="link-btn" data-copy="wf-{slug}-global">Copy Global styles</button><button type="button" class="link-btn" data-open-full="{slug}">Edit in Page view</button><button type="button" class="link-btn" data-show-blocks="{slug}">Browse its blocks</button></div>
+          </div>
+        </div>
+        <div class="preview">
+          <div class="preview_bar"><div class="mode"><span class="mode_label" id="pm-{slug}">Interactions</span><div class="segmented" role="group" aria-labelledby="pm-{slug}" data-full-mode="{slug}">
+            <button type="button" class="segmented_btn" data-mode="interactive" aria-pressed="true">Interactive</button>
+            <button type="button" class="segmented_btn" data-mode="static" aria-pressed="false">Static</button>
+          </div><span class="mode_note">Scroll inside the preview</span></div><div class="segmented" role="group" aria-label="Preview width" data-vp-control>
+            <button type="button" class="segmented_btn" data-vp="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" class="segmented_btn" data-vp="tablet" aria-pressed="false">Tablet</button>
+            <button type="button" class="segmented_btn" data-vp="mobile" aria-pressed="false">Mobile</button>
+          </div></div>
+          <div class="preview_stage" data-vp="desktop"><iframe class="preview_frame" title="{H.escape(name)} full page preview" data-preview="pvt-{slug}" data-full="{slug}"></iframe></div>
+        </div>
+        <details class="info">
+          <summary>{len(items)} sections in this page</summary>
+          <div class="info_body"><ol class="page_sections">{sections}</ol></div>
+        </details>
+      </article>'''
+
+
 def side_item(label, count, view, cat=''):
     count_html = f'<span class="side_count">{count}</span>' if count is not None else ''
     return f'<li><button type="button" class="side_item" data-view="{view}" data-cat="{H.escape(cat)}">{H.escape(label)}{count_html}</button></li>'
 
-side_blocks = side_item('All blocks', len(blocks), 'blocks') + ''.join(side_item(c, sum(1 for b in blocks if b['category'] == c), 'blocks', c) for c in cats_present)
+side_library = side_item('Full pages', len(templates), 'pages') + side_item('All blocks', len(blocks), 'blocks')
+side_blocks = ''.join(side_item(c, sum(1 for b in blocks if b['category'] == c), 'blocks', c) for c in cats_present)
 side_tools = (f'<li><button type="button" class="side_item" data-view="images">Images<span class="side_count" data-img-count></span></button></li>'
               + f'<li><button type="button" class="side_item" data-view="page">Page<span class="side_count" data-page-count></span></button></li>'
               + side_item('Paste checks', None, 'checks'))
@@ -231,7 +286,9 @@ for token, value in {
     '{{CSS}}': (UI / 'dashboard.css').read_text(),
     '{{JS}}': (UI / 'dashboard.js').read_text(),
     '{{LEAF}}': LEAF,
+    '{{SIDE_LIBRARY}}': side_library,
     '{{SIDE_BLOCKS}}': side_blocks,
+    '{{PAGES}}': ''.join(page_markup(t) for t in templates),
     '{{SIDE_TOOLS}}': side_tools,
     '{{TPL_BUTTONS}}': tpl_buttons,
     '{{TPL_NOTES}}': tpl_notes,

@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.14.0 (2026-12-03)
+- The library is organised into **Full pages** and **All blocks**. Full pages has one card per template with a scrollable page preview, **Copy full page** (every section in page order as one paste, classes de-duplicated, fresh ids), the Interactive / Static switch, **Copy Global styles**, **Edit in Page view** and **Browse its blocks**. Templates without their own navbar or footer are labelled "Section set".
+- Sidebar: Library (Full pages, All blocks), Blocks by category, Tools.
+
+## v1.13.0 (2026-12-03)
+- All template images now use the shared placeholders in `images/`: `blog-1` to `blog-6` for blog blocks, `featured-image-1` to `featured-image-3` for every other photo and avatar, `dark-background` for full-bleed backgrounds under an overlay and `light-background` for the rest. Logos and the 3D tumbler fallback are unchanged.
+- `engine/images.py` assigns them centrally when a template loads, so generators and future templates need no changes. Alt text that described an old photo is replaced with the new image's alt.
+- Image registry reduced to the 11 placeholders plus `placeholder`, logos and `tumbler-placeholder`. The eight older `.jpg` photos and the pending photo slots are no longer referenced.
+
 ## v1.12.1 (2026-12-03)
 - Dashboard design pass: selected blocks use an accent rail instead of an oversized outline; the Interactions switch reads **Interactive / Static** with a note that describes the current choice; Page instances use the same switch and group their actions; the Page intro is one line with collapsible steps; clipboard line, empty state and mobile layout of block actions tidied. Global blocks no longer offer Add to page.
 

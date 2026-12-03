@@ -232,9 +232,9 @@
   var title = document.getElementById('view-title');
   var meta = document.getElementById('view-meta');
   var tplControl = document.querySelector('[data-tpl-control]');
-  var blocks = Array.prototype.slice.call(document.querySelectorAll('.block'));
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('.block[data-block]'));
   var empty = document.querySelector('[data-empty]');
-  var TITLES = { images: 'Images', checks: 'Paste checks', page: 'Page' };
+  var TITLES = { pages: 'Full pages', images: 'Images', checks: 'Paste checks', page: 'Page' };
 
   function render(moveFocus) {
     document.querySelectorAll('[data-view-panel]').forEach(function (p) { p.hidden = p.dataset.viewPanel !== state.view; });
@@ -259,7 +259,8 @@
       observeVisible();
     } else {
       title.textContent = TITLES[state.view];
-      meta.textContent = state.view === 'page' ? page.length + ' block' + (page.length === 1 ? '' : 's') : '';
+      meta.textContent = state.view === 'page' ? page.length + ' block' + (page.length === 1 ? '' : 's') : state.view === 'pages' ? fullCards.length + ' templates' : '';
+      if (state.view === 'pages') fullCards.forEach(function (c) { var st = c.querySelector('.preview_stage'); if (!st.querySelector('.preview_frame').dataset.loaded) io.observe(st); });
     }
     if (moveFocus) { title.focus(); window.scrollTo({ top: 0 }); }
   }
@@ -285,7 +286,8 @@
     var scale = Math.min(1, avail / w);
     frame.style.width = w + 'px';
     var docH = 900;
-    try { docH = Math.min(Math.max(Math.ceil(frame.contentDocument.body.getBoundingClientRect().height), 120), 4000); } catch (e) {}
+    if (frame.dataset.full) docH = { desktop: 900, tablet: 1024, mobile: 760 }[stage.dataset.vp || 'desktop'];
+    else try { docH = Math.min(Math.max(Math.ceil(frame.contentDocument.body.getBoundingClientRect().height), 120), 4000); } catch (e) {}
     frame.style.width = w + 'px';
     frame.style.height = docH + 'px';
     frame.style.transform = 'scale(' + scale + ')';
@@ -295,6 +297,13 @@
 
   function previewDoc(frame) {
     var doc = JSON.parse(document.getElementById(frame.dataset.preview).textContent);
+    if (frame.dataset.full) {
+      if (frame.dataset.mode !== 'static') return doc;
+      var at = doc.indexOf('<div class="page-wrapper">');
+      return doc.slice(0, at) + '<div class="page-wrapper">' + fullIds(frame.dataset.full).map(function (id) {
+        return JSON.parse(document.getElementById('htmls-' + id).textContent).replace(/lib-image:([A-Za-z0-9_-]+)/g, function (m, key) { return AVAIL[key] || AVAIL.placeholder; });
+      }).join('') + '</div></body></html>';
+    }
     var k = frame.dataset.preview.slice(3), still = document.getElementById('htmls-' + k), open = '<div class="page-wrapper">';
     if (frame.dataset.mode !== 'static' || !still || doc.indexOf(open) === -1) return doc;
     var html = JSON.parse(still.textContent).replace(/lib-image:([A-Za-z0-9_-]+)/g, function (m, key) { return AVAIL[key] || AVAIL.placeholder; });
@@ -489,7 +498,8 @@
     return keys;
   }
 
-  function mergePage() {
+  function mergePage(list) {
+    var page = list || pageItems();
     var first = page[0].data;
     var out = { type: first.type, payload: { nodes: [], styles: [], assets: [], ix1: [], ix2: { interactions: [], events: [], actionLists: [] } }, meta: first.meta || {} };
     var kept = {}, clashes = {}, sigs = {}, assets = {}, dupes = 0;
@@ -527,6 +537,30 @@
       p.ix2.actionLists.forEach(function (a) { if (live[a.id]) out.payload.ix2.actionLists.push(a); });
     });
     return { data: out, clashes: Object.keys(clashes), dupes: dupes };
+  }
+
+  function pageItems() { return page; }
+  var FULL_KEY = 'blocklib:full-modes';
+  var fullModes = {};
+  try { fullModes = JSON.parse(localStorage.getItem(FULL_KEY) || '{}') || {}; } catch (e) {}
+  var fullCards = [].slice.call(document.querySelectorAll('[data-page-tpl]'));
+  function fullIds(slug) { return JSON.parse(document.getElementById('tplp-' + slug).textContent); }
+  function fullMode(slug) { return fullModes[slug] === 'static' ? 'static' : 'interactive'; }
+  function setFullMode(slug, mode, announce) {
+    if (mode === 'static') fullModes[slug] = 'static'; else delete fullModes[slug];
+    try { localStorage.setItem(FULL_KEY, JSON.stringify(fullModes)); } catch (e) {}
+    var card = document.getElementById('p-' + slug);
+    if (!card) return;
+    card.querySelectorAll('[data-full-mode] .segmented_btn').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.mode === fullMode(slug))); });
+    reloadPreview(card.querySelector('.preview_stage'), fullMode(slug));
+    if (announce) say(mode === 'static' ? 'Static page: no scripts, interactions or motion' : 'Interactive page');
+  }
+  function fullItems(slug) {
+    var mode = fullMode(slug), name = document.getElementById('p-' + slug).dataset.tplName;
+    return fullIds(slug).map(function (id) {
+      var made = instantiate(document.getElementById(sourceId(id, mode)).textContent);
+      return { uid: uuid(), src: id, name: document.getElementById('t-' + id).textContent, tpl: name, mode: mode, data: made.data, report: made.report };
+    });
   }
 
   function note(kind, text) { var el = document.createElement('li'); el.className = 'is-' + kind; el.textContent = text; pageReport.appendChild(el); }
@@ -623,6 +657,32 @@
   function sourceText(it) { return JSON.stringify(it.data); }
 
   document.addEventListener('click', function (e) {
+    var fm = e.target.closest('[data-full-mode] .segmented_btn');
+    if (fm) return setFullMode(fm.closest('[data-full-mode]').dataset.fullMode, fm.dataset.mode, true);
+    var cf = e.target.closest('[data-copy-full]');
+    if (cf) {
+      var items = fullItems(cf.dataset.copyFull), merged = mergePage(items), mp = merged.data.payload;
+      var okf = copy('application/json', adaptForWebflow(withImages(JSON.stringify(merged.data))));
+      return say(okf ? 'Copied the ' + modeLabel(fullMode(cf.dataset.copyFull)) + ' of the full page: ' + plural(items.length, 'section') + ', ' + plural(mp.nodes.length, 'element') + ', ' + plural(mp.ix2.events.length, 'interaction trigger') + '. Paste Global styles first' : 'Copy blocked. Open this page directly in Chrome or Edge');
+    }
+    var of = e.target.closest('[data-open-full]');
+    if (of) {
+      var added = fullItems(of.dataset.openFull);
+      page = page.concat(added);
+      pageSel = null; pageReport.textContent = '';
+      savePage(); renderPage();
+      state.view = 'page'; render(true);
+      return say('Added ' + plural(added.length, 'section') + ' to the Page view' + (page.length > added.length ? ', after the blocks already there' : ''));
+    }
+    var sb = e.target.closest('[data-show-blocks]');
+    if (sb) { state.view = 'blocks'; state.cat = ''; state.tpl = sb.dataset.showBlocks; return render(true); }
+    var go = e.target.closest('[data-goto]');
+    if (go) {
+      state.view = 'blocks'; state.cat = ''; state.tpl = ''; render(false);
+      var target = document.getElementById('c-' + go.dataset.goto);
+      if (target) { selectBlock(target); target.scrollIntoView({ block: 'start' }); target.focus({ preventScroll: true }); }
+      return;
+    }
     var add = e.target.closest('[data-add-page]');
     if (add) {
       var c = add.closest('.block');
@@ -708,6 +768,7 @@
     if (announce) say(mode === 'static' ? 'Static version: no scripts, interactions or motion' : 'Interactive version');
   }
   Object.keys(modes).forEach(function (k) { setMode(k, modes[k], false); });
+  Object.keys(fullModes).forEach(function (k) { setFullMode(k, fullModes[k], false); });
 
   document.addEventListener('focusin', function (e) {
     var card = e.target.closest && e.target.closest('.block[data-block]');

@@ -2,6 +2,9 @@ import copy, json, re, uuid
 from pathlib import Path
 import tinycss2
 from bs4 import BeautifulSoup, NavigableString, Tag
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+from images import assign_images
 
 BREAKPOINTS = {'991': 'medium', '767': 'small', '479': 'tiny'}
 EMBED_ONLY_PROPS = {'isolation', 'text-underline-offset', 'text-decoration-thickness', '-webkit-text-size-adjust',
@@ -147,6 +150,9 @@ class Template:
             self.nav_script = ''
         self.css_text = css
         self.soup = BeautifulSoup(html, 'lxml')
+        if folder:
+            reg = folder.parent.parent / 'images.json'
+            assign_images(self.soup, self.meta, json.loads(reg.read_text()) if reg.exists() else {})
         self.root_vars = {}
         for m in re.finditer(r':root\s*\{([^}]*)\}', css):
             for d in m.group(1).split(';'):

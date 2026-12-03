@@ -22,7 +22,11 @@
     </div>
     <nav class="side_nav" aria-label="Sections">
       <div class="side_group">
-        <p class="side_label">Categories</p>
+        <p class="side_label">Library</p>
+        <ul class="side_list">{{SIDE_LIBRARY}}</ul>
+      </div>
+      <div class="side_group">
+        <p class="side_label">Blocks by category</p>
         <ul class="side_list">{{SIDE_BLOCKS}}</ul>
       </div>
       <div class="side_group">
@@ -53,6 +57,17 @@
         </div>
         {{BLOCKS}}
         <p class="empty" data-empty hidden>No blocks match this category and template. Choose another template or “All blocks”.</p>
+      </section>
+
+      <section data-view-panel="pages" hidden aria-labelledby="view-title">
+        <div class="intro">
+          <p>One paste per template: every section in page order. Paste the template's <strong>Global styles</strong> first, once per project, then the full page.</p>
+          <details>
+            <summary>Full page or single blocks?</summary>
+            <p>Use a full page to start a site quickly, then delete the sections you do not need in Webflow. Use <strong>All blocks</strong> to pick single sections, or <strong>Edit in Page view</strong> to reorder, remove or mix sections before copying. Templates marked "Section set" hold only new section patterns and have no navbar or footer of their own.</p>
+          </details>
+        </div>
+        {{PAGES}}
       </section>
 
       <section class="panel" data-view-panel="images" hidden aria-labelledby="view-title">
